@@ -1,5 +1,19 @@
 require 'scripts/i18n'
+if not pcall(require, 'scripts/themeStyle') then
+    STYLE = nil
+end
+
 function init()
+    -- Musica de fondo del tema (STYLE.music = archivo .mp3)
+    if STYLE and STYLE.music and Sfx then
+        bgMusic = Sfx.open(STYLE.music)
+        if bgMusic and bgMusic ~= 0 then
+            Sfx.setLooping(bgMusic, true)
+            Sfx.setVolume(bgMusic, STYLE.musicVolume or 150)
+            Sfx.play(bgMusic)
+        end
+    end
+
     loaderBackgrounds = Theme.getBackgrounds()
     loaderCurBackground = Theme.getLoadedBackground()
     loaderCurBackgroundId = 1

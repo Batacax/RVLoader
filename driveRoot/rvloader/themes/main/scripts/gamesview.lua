@@ -239,6 +239,7 @@ function draw(onFocus)
     Gfx.setFontVerticalAlignment(fonts[SETTING_FONT_SIZE], oldAlignment)
     Gfx.popScissorBox()
     Gfx.popMatrix()
+    drawBottomBarEnd()
 
     if showingGameCheats then
         drawGameCheats(onFocus)
@@ -283,11 +284,16 @@ function handleInputs(onFocus)
         end
 
         local down = Pad.gendown(0)
+        local prevSelected = selectedGame
         handleGamesLayout(down)
+        if selectedGame ~= prevSelected then
+            playThemeSound("move")
+        end
 
         if gamesCount > 0 then
             --Boot game if requested
             if down.BUTTON_A then
+                playThemeSound("click")
                 GamesView.bootGame(selectedGame)
             end
 
@@ -297,6 +303,7 @@ function handleInputs(onFocus)
 
             --Show game config if requested
             if down.BUTTON_B then
+                playThemeSound("open")
                 GamesView.openGameConfig(selectedGame)
                 configOptions = menuSystem:getEntriesWithOptions()
                 for i = 1, #configOptions do
@@ -451,9 +458,13 @@ function handleGameConfig()
         end
         GamesView.saveGameConfig()
         showingGameConfig = false
+        playThemeSound("close")
         return
     end
 
+    if down.BUTTON_UP or down.BUTTON_DOWN or down.BUTTON_LEFT or down.BUTTON_RIGHT then
+        playThemeSound("move")
+    end
     menuSystem:handleInputs()
 end
 

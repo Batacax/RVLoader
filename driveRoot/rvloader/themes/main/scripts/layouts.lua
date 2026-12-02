@@ -59,6 +59,58 @@ local function gameName(i)
     return name
 end
 
+-- ===================== Imagenes y sonidos del tema =====================
+-- STYLE.images = { background=..., panel=..., selection=..., scrollThumb=... }
+-- STYLE.sounds = { move=..., click=..., open=..., close=... }  (archivos .mp3)
+
+local themeImages = {}
+local themeSounds = {}
+
+local function loadThemeAssets()
+    if STYLE.images then
+        for k, path in pairs(STYLE.images) do
+            local img = Gfx.loadImage(path)
+            if img and img ~= 0 then
+                themeImages[k] = {img = img, w = -1, h = -1}
+            end
+        end
+    end
+    if STYLE.sounds and Sfx then
+        for k, path in pairs(STYLE.sounds) do
+            local snd = Sfx.open(path)
+            if snd and snd ~= 0 then
+                Sfx.setVolume(snd, STYLE.soundVolume or 200)
+                themeSounds[k] = snd
+            end
+        end
+    end
+end
+
+-- Dibuja una imagen del tema estirada a w x h; devuelve false si el tema no la tiene
+local function drawThemeImage(name, x, y, w, h)
+    local t = themeImages[name]
+    if not t then
+        return false
+    end
+    w = int(w)
+    h = int(h)
+    if t.w ~= w or t.h ~= h then
+        Gfx.resizeImage(t.img, w, h)
+        t.w = w
+        t.h = h
+    end
+    Gfx.drawImage(t.img, int(x), int(y))
+    return true
+end
+
+function playThemeSound(name)
+    local snd = themeSounds[name]
+    if snd then
+        Sfx.stop(snd)
+        Sfx.play(snd)
+    end
+end
+
 -- Caratulas dibujadas a tamano libre: se liberan las que ya no se ven
 local loadedCovers = {}
 
@@ -77,6 +129,10 @@ local function releaseCoversOutside(first, last)
 end
 
 local function drawBackground()
+    local d = getDimensions()
+    if drawThemeImage("background", 0, 0, d[1], d[2]) then
+        return
+    end
     if STYLE.bgTop or STYLE.bgBottom then
         local top = color(STYLE.bgTop, 0)
         local bottom = color(STYLE.bgBottom, top)
@@ -90,10 +146,23 @@ function selectorColor()
 end
 
 -- Fondo de la barra de botones de abajo (para temas claros)
+local barOldColor = nil
+
 function drawBottomBarBackground()
     if STYLE.barColor then
         local d = getDimensions()
         Gfx.drawRectangle(0, d[2] - 32 - 2 * SETTINGS_SIDE_MARGIN, d[1], 32 + 2 * SETTINGS_SIDE_MARGIN, color(STYLE.barColor))
+    end
+    if STYLE.barText then
+        barOldColor = Gfx.getFontColor(fonts[SETTING_FONT_SIZE])
+        Gfx.setFontColor(fonts[SETTING_FONT_SIZE], color(STYLE.barText))
+    end
+end
+
+function drawBottomBarEnd()
+    if barOldColor then
+        Gfx.setFontColor(fonts[SETTING_FONT_SIZE], barOldColor)
+        barOldColor = nil
     end
 end
 
@@ -113,7 +182,7 @@ local LIST_ROW_H = 28
 
 local function drawListLayout(onFocus)
     local d = getDimensions()
-    local areaH = d[2] - 32 - 2 * SETTINGS_SIDE_MARGIN - 8
+    local areaH = d[2] - (STYLE.listBottomMargin or (32 + 2 * SETTINGS_SIDE_MARGIN + 8))
     local panelX = 16
     local panelY = 8
     local panelW = int(d[1] * 0.56)
@@ -123,7 +192,9 @@ local function drawListLayout(onFocus)
     drawBackground()
 
     -- Panel de la lista
-    Gfx.drawRectangle(panelX, panelY, panelW, panelH, color(STYLE.panel, Gfx.RGBA8(0xFF, 0xFF, 0xFF, 0xC0)))
+    if not drawThemeImage("panel", panelX - 6, panelY - 6, panelW + 12, panelH + 12) then
+        Gfx.drawRectangle(panelX, panelY, panelW, panelH, color(STYLE.panel, Gfx.RGBA8(0xFF, 0xFF, 0xFF, 0xC0)))
+    end
 
     if selectedGame < listScroll then
         listScroll = selectedGame
@@ -142,7 +213,9 @@ local function drawListLayout(onFocus)
         local y = r * LIST_ROW_H
         local col = color(STYLE.text, WHITE)
         if i == selectedGame then
-            Gfx.drawRectangle(0, y, panelW, LIST_ROW_H, onFocus and selectorColor() or color(STYLE.selectorDim, selectorColor()))
+            if not (onFocus and drawThemeImage("selection", 0, y, panelW, LIST_ROW_H)) then
+                Gfx.drawRectangle(0, y, panelW, LIST_ROW_H, onFocus and selectorColor() or color(STYLE.selectorDim, selectorColor()))
+            end
             col = color(STYLE.selText, WHITE)
         elseif r % 2 == 1 and STYLE.rowAlt then
             Gfx.drawRectangle(0, y, panelW, LIST_ROW_H, color(STYLE.rowAlt))
@@ -161,7 +234,13 @@ local function drawListLayout(onFocus)
     if gamesCount > rows then
         local barH = math.max(20, panelH * rows // gamesCount)
         local barY = panelY + (panelH - barH) * listScroll // math.max(1, gamesCount - rows)
-        Gfx.drawRectangle(panelX + panelW + 4, barY, 4, barH, selectorColor())
+        if themeImages["scrollThumb"] then
+            drawThemeImage("scrollTrack", panelX + panelW + 12, panelY, 4, panelH)
+            local thumbY = panelY + (panelH - 20) * listScroll // math.max(1, gamesCount - rows)
+            drawThemeImage("scrollThumb", panelX + panelW + 4, thumbY, 20, 20)
+        else
+            Gfx.drawRectangle(panelX + panelW + 4, barY, 4, barH, selectorColor())
+        end
     end
 
     -- Caratula grande del juego seleccionado
@@ -185,7 +264,7 @@ end
 
 local function handleListLayout(down)
     local d = getDimensions()
-    local panelH = d[2] - 32 - 2 * SETTINGS_SIDE_MARGIN - 8 - 8
+    local panelH = d[2] - (STYLE.listBottomMargin or (32 + 2 * SETTINGS_SIDE_MARGIN + 8)) - 8
     local rows = math.max(1, panelH // LIST_ROW_H)
 
     if down.BUTTON_DOWN then
@@ -375,6 +454,7 @@ end
 -- ===================== Seleccion del acomodo =====================
 
 function layoutInit()
+    loadThemeAssets()
     if STYLE.layout == "cfg" then
         cfgSetup()
     end
