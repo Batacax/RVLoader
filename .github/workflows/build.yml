@@ -10,7 +10,7 @@ jobs:
     name: DevkitPPC build
     runs-on: ubuntu-latest
     container: 
-      image: devkitpro/devkitppc:latest
+      image: devkitpro/devkitppc:20231110  # misma generacion (devkitPPC r44.x) que el RVLoader 2.1 oficial
 
     steps:
     - name: Checkout
@@ -59,6 +59,8 @@ jobs:
       run: |
         rm -rf /tmp/dbg && mkdir -p /tmp/dbg
         cp main/main.elf /tmp/dbg/ || true
+        powerpc-eabi-gcc --version > /tmp/dbg/toolchain.txt 2>&1 || true
+        cat $DEVKITPRO/libogc/include/ogc/libversion.h >> /tmp/dbg/toolchain.txt 2>/dev/null || true
         find main -name "*.map" -exec cp {} /tmp/dbg/ \; || true
         cd /tmp/dbg
         git init -q -b build-debug
