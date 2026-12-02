@@ -2,10 +2,15 @@
 #include <lua.hpp>
 #include <audiogc.hpp>
 #include <unordered_set>
+#include <unordered_map>
+#include <stdio.h>
+#include <stdlib.h>
 #include "luasupport.h"
 
 namespace LUALibSfx {
     static std::unordered_set<audiogc::player*> players;
+    //Datos de audio de cada reproductor (se liberan al cerrarlo)
+    static std::unordered_map<audiogc::player*, void*> playerBuffers;
 
     static int open(lua_State* L) {
         int argc = lua_gettop(L);
@@ -15,7 +20,34 @@ namespace LUALibSfx {
 
         std::string path = LuaUtils::getRelativeToBasePath(L, luaL_checkstring(L, 1));
 
-        audiogc::player* player = new audiogc::player(audiogc::type::mp3, path,  audiogc::mode::store);
+        //El archivo se lee aqui con stdio y se le pasa a audiogc desde memoria.
+        //libaudiogc.a esta compilada con otro GCC y su std::ifstream truena
+        //(DSI en std::locale) al abrir archivos con el libstdc++ actual.
+        audiogc::player* player = NULL;
+        void* buffer = NULL;
+        FILE* fp = fopen(path.c_str(), "rb");
+        if (fp) {
+            fseek(fp, 0, SEEK_END);
+            long size = ftell(fp);
+            fseek(fp, 0, SEEK_SET);
+            if (size > 0) {
+                buffer = malloc(size);
+                if (buffer && fread(buffer, 1, size, fp) == (size_t)size) {
+                    try {
+                        player = new audiogc::player(audiogc::type::mp3, buffer, (unsigned int)size);
+                    } catch (...) {
+                        player = NULL;
+                    }
+                }
+            }
+            fclose(fp);
+        }
+        if (!player && buffer) {
+            free(buffer);
+            buffer = NULL;
+        }
+        if (player)
+            playerBuffers[player] = buffer;
 
         if (player) {
             players.insert(player);
@@ -38,6 +70,11 @@ namespace LUALibSfx {
         if (players.contains(player)) {
             players.erase(player);
             delete player;
+            auto it = playerBuffers.find(player);
+            if (it != playerBuffers.end()) {
+                free(it->second);
+                playerBuffers.erase(it);
+            }
         }
 
         return 0;
