@@ -299,6 +299,8 @@ void GuiGamesView::openGameConfig(u32 idx) {
                 gameConfig.setValue("Enable Cheats", 0);
             if (!gameConfig.getValue("Cheats Hooktype", &tempVal))
                 gameConfig.setValue("Cheats Hooktype", HIIDRA_HOOKTYPE_VBI);
+            if (!gameConfig.getValue("Game Language", &tempVal))
+                gameConfig.setValue("Game Language", 0);
         break;
 
         case WII_CHANNEL:
@@ -756,7 +758,12 @@ int GuiGamesView::lua_bootGame(lua_State* L) {
 
             strcpy(cfg.GamePath, gc.path.c_str());
 
-            bootWiiGame(cfg, gc.gameID, gc.gameIDString, cheats, forceReinstall);
+            // Idioma del juego: 0 = automatico, 1..8 = codigo IPL.LNG + 1
+            tempVal = 0;
+            thisView->gameConfig.getValue("Game Language", &tempVal);
+            s32 forcedLang = (tempVal > 0) ? (tempVal - 1) : -1;
+
+            bootWiiGame(cfg, gc.gameID, gc.gameIDString, cheats, forceReinstall, forcedLang);
         } else if (thisView->titlesType == GC_GAME) {
             int tempVal;
             NIN_CFG cfg;

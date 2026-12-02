@@ -181,7 +181,7 @@ namespace SYSCONF {
         return 0;
     }
 
-    void setRegion(u32 gameID) {
+    void setRegion(u32 gameID, s32 forcedLang) {
         u8 valU8;
         u8 CCode[0x100A];
         Get("IPL.SADR", CCode, 0x100A);
@@ -193,7 +193,12 @@ namespace SYSCONF {
                 Get("IPL.SADR", CCode, 0x100A);
             break;
             case 'E':
-                valU8 = 1;
+                // Respetar el idioma de la consola si es ingles (1), frances (3)
+                // o espanol (4), que son los que traen los juegos NTSC-U.
+                // Antes siempre se forzaba ingles.
+                Get("IPL.LNG", &valU8, 1);
+                if (valU8 != 1 && valU8 != 3 && valU8 != 4)
+                    valU8 = 1;
                 CONF_Set("IPL.LNG", &valU8, 1);
                 CCode[0] = 31;
                 Get("IPL.SADR", CCode, 0x100A);
@@ -218,6 +223,12 @@ namespace SYSCONF {
                 CCode[0] = 136;
                 Get("IPL.SADR", CCode, 0x100A);
             break;
+        }
+    
+        // Idioma elegido en la configuracion del juego (-1 = automatico)
+        if (forcedLang >= 0 && forcedLang <= 9) {
+            valU8 = (u8)forcedLang;
+            CONF_Set("IPL.LNG", &valU8, 1);
         }
     }
 

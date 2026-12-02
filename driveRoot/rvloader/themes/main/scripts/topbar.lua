@@ -1,3 +1,4 @@
+require 'scripts/i18n'
 require 'scripts/enum'
 require 'scripts/topbarcmd'
 

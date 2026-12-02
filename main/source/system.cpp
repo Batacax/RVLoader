@@ -351,7 +351,7 @@ void bootGCGame(NIN_CFG cfg) {
     _CPU_ISR_Restore(level);
 }
 
-void bootWiiGame(HIIDRA_CFG cfg, u32 gameIDU32, std::string gameIDString, std::vector<uint32_t> cheats, bool forceReinstall) {
+void bootWiiGame(HIIDRA_CFG cfg, u32 gameIDU32, std::string gameIDString, std::vector<uint32_t> cheats, bool forceReinstall, s32 forcedLang) {
     static const char __conf_file[] ATTRIBUTE_ALIGN(32) = "/shared2/sys/SYSCONF";
     static const char __conf_txt_file[] ATTRIBUTE_ALIGN(32) = "/title/00000001/00000002/data/setting.txt";
     static u8 __conf_buffer[0x4000] ATTRIBUTE_ALIGN(32);
@@ -366,7 +366,7 @@ void bootWiiGame(HIIDRA_CFG cfg, u32 gameIDU32, std::string gameIDString, std::v
             memset(__conf_buffer, 0, 0x4000);
             IOS_Read(fd, __conf_buffer, 0x4000);
             SYSCONF::setConfBuffer(__conf_buffer);
-            SYSCONF::setRegion(gameIDU32);
+            SYSCONF::setRegion(gameIDU32, forcedLang);
             if ((cfg.Config & HIIDRA_CFG_GC2WIIMOTE) && !(cfg.Config & HIIDRA_CFG_BT)) {
                 SYSCONF::injectGC2Wiimote();
             }

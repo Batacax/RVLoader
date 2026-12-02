@@ -1,3 +1,4 @@
+require 'scripts/i18n'
 require 'scripts/enum'
 require 'scripts/class'
 require 'scripts/menuSystem'
@@ -92,6 +93,18 @@ function init()
             menuSystem:setEntrySelectAction(activateGCPMapping)
         end
     elseif GamesView.getGamesType() == GamesView.gameType.WII_GAME then
+        -- Idioma del juego: 0 = automatico; 1..8 = codigo de idioma de la Wii + 1
+        menuSystem:addEntry("Game Language", false)
+        menuSystem:addEntryOption("Auto", 0)
+        menuSystem:addEntryOption("Japanese", 1)
+        menuSystem:addEntryOption("English", 2)
+        menuSystem:addEntryOption("German", 3)
+        menuSystem:addEntryOption("French", 4)
+        menuSystem:addEntryOption("Spanish", 5)
+        menuSystem:addEntryOption("Italian", 6)
+        menuSystem:addEntryOption("Dutch", 7)
+        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
+        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
         menuSystem:addEntry("Enable WiFi", false)
         menuSystem:addEntryOption("Auto", GamesView.hiidra.WIFI_AUTO)
         menuSystem:addEntryOption("Yes", GamesView.hiidra.WIFI_ON)

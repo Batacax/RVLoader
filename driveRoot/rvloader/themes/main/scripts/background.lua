@@ -1,3 +1,4 @@
+require 'scripts/i18n'
 function init()
     loaderBackgrounds = Theme.getBackgrounds()
     loaderCurBackground = Theme.getLoadedBackground()
