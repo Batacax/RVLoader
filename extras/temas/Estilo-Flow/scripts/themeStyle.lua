@@ -7,5 +7,5 @@ STYLE = {
     text = {0xFF, 0xFF, 0xFF},
     textDim = {0xA0, 0xA8, 0xB4},
     selector = {0xFF, 0xFF, 0xFF},
-    reflection = true,
+    reflection = false,
 }
