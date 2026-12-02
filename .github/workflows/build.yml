@@ -47,6 +47,20 @@ jobs:
         git commit -q -m "Compilacion de ${GITHUB_SHA}"
         git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" build-espanol
 
+    - name: Publicar simbolos de depuracion en rama build-debug
+      if: ${{ github.ref == 'refs/heads/espanol' }}
+      run: |
+        rm -rf /tmp/dbg && mkdir -p /tmp/dbg
+        cp main/main.elf /tmp/dbg/ || true
+        find main -name "*.map" -exec cp {} /tmp/dbg/ \; || true
+        cd /tmp/dbg
+        git init -q -b build-debug
+        git config user.name "github-actions"
+        git config user.email "github-actions@users.noreply.github.com"
+        git add -A
+        git commit -q -m "Simbolos de ${GITHUB_SHA}"
+        git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" build-debug
+
     - name: Publicar registro de error en rama build-log
       if: ${{ failure() }}
       run: |
