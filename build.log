@@ -1,0 +1,485 @@
+ 
+Building RVLoader dolbooter
+ 
+make -C dolbooter
+make[1]: Entering directory '/__w/RVLoader/RVLoader/dolbooter'
+ ASSEMBLE    start.s
+ ASSEMBLE    utils.s
+ COMPILE     main.c
+  LINK      dolbooter.elf
+  OBJCPY    dolbooter.bin
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/dolbooter'
+ 
+Building RVLoader bootloader
+ 
+make -C bootloader
+make[1]: Entering directory '/__w/RVLoader/RVLoader/bootloader'
+dolbooter.bin
+main.cpp
+system.cpp
+/__w/RVLoader/RVLoader/bootloader/source/system.cpp: In function 'bool initFAT()':
+/__w/RVLoader/RVLoader/bootloader/source/system.cpp:101:10: warning: unused variable 'usbInserted' [-Wunused-variable]
+  101 |     bool usbInserted = false;
+      |          ^~~~~~~~~~~
+i2c.c
+/__w/RVLoader/RVLoader/bootloader/source/i2c.c: In function 'i2c_readBuffer':
+/__w/RVLoader/RVLoader/bootloader/source/i2c.c:341:9: warning: unused variable 'output' [-Wunused-variable]
+  341 |     u16 output;
+      |         ^~~~~~
+usbstorage.c
+linking ... bootloader.elf
+output ... bootloader.dol
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/bootloader'
+ 
+Building RVLoader installer
+ 
+make -C installer
+make[1]: Entering directory '/__w/RVLoader/RVLoader/installer'
+bootloader.dol
+dolbooter.bin
+haxx.certs
+priiloader.app
+stub.bin
+su.tik
+su.tmd
+wd.bin
+iosinst.cpp
+In function 'void zero_sig(signed_blob*)',
+    inlined from 'void forge_tmd(signed_blob*)' at /__w/RVLoader/RVLoader/installer/source/iosinst.cpp:139:13:
+/__w/RVLoader/RVLoader/installer/source/iosinst.cpp:106:11: warning: 'void* memset(void*, int, size_t)' specified bound 4294967292 exceeds maximum object size 2147483647 [-Wstringop-overflow=]
+  106 |     memset(sig_ptr + 4, 0, SIGNATURE_SIZE(sig)-4);
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function 'void zero_sig(signed_blob*)',
+    inlined from 'void forge_tik(signed_blob*)' at /__w/RVLoader/RVLoader/installer/source/iosinst.cpp:150:13:
+/__w/RVLoader/RVLoader/installer/source/iosinst.cpp:106:11: warning: 'void* memset(void*, int, size_t)' specified bound 4294967292 exceeds maximum object size 2147483647 [-Wstringop-overflow=]
+  106 |     memset(sig_ptr + 4, 0, SIGNATURE_SIZE(sig)-4);
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.cpp
+/__w/RVLoader/RVLoader/installer/source/main.cpp: In function 'void PatchIOS(bool)':
+/__w/RVLoader/RVLoader/installer/source/main.cpp:94:17: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   94 |     apply_patch("es_setuid", setuid_old, setuid_patch, sizeof(setuid_patch), enable);
+      |                 ^~~~~~~~~~~
+/__w/RVLoader/RVLoader/installer/source/main.cpp:95:17: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   95 |     apply_patch("es_identify", es_identify_old, es_identify_patch, sizeof(es_identify_patch), enable);
+      |                 ^~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/installer/source/main.cpp:96:17: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   96 |     apply_patch("hash_check", hash_old, hash_patch, sizeof(hash_patch), enable);
+      |                 ^~~~~~~~~~~~
+/__w/RVLoader/RVLoader/installer/source/main.cpp:97:17: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   97 |     apply_patch("new_hash_check", new_hash_old, new_hash_patch, sizeof(new_hash_patch), enable);
+      |                 ^~~~~~~~~~~~~~~~
+priiloader.cpp
+/__w/RVLoader/RVLoader/installer/source/priiloader.cpp: In function 's8 PatchTMD(u8)':
+/__w/RVLoader/RVLoader/installer/source/priiloader.cpp:597:32: warning: taking address of packed member of 'Nand_Permissions' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  597 |     r = ISFS_GetAttr(TMD_Path, &Perm.owner, &Perm.group, &Perm.attributes, &Perm.ownerperm, &Perm.groupperm, &Perm.otherperm);
+      |                                ^~~~~~~~~~~
+/__w/RVLoader/RVLoader/installer/source/priiloader.cpp:597:45: warning: taking address of packed member of 'Nand_Permissions' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  597 |     r = ISFS_GetAttr(TMD_Path, &Perm.owner, &Perm.group, &Perm.attributes, &Perm.ownerperm, &Perm.groupperm, &Perm.otherperm);
+      |                                             ^~~~~~~~~~~
+system.cpp
+/__w/RVLoader/RVLoader/installer/source/system.cpp: In function 'bool initFAT()':
+/__w/RVLoader/RVLoader/installer/source/system.cpp:101:10: warning: unused variable 'usbInserted' [-Wunused-variable]
+  101 |     bool usbInserted = false;
+      |          ^~~~~~~~~~~
+systitles.cpp
+/__w/RVLoader/RVLoader/installer/source/systitles.cpp: In function 'u8* readNANDFile(const char*, u32*)':
+/__w/RVLoader/RVLoader/installer/source/systitles.cpp:109:9: warning: unused variable 'ret' [-Wunused-variable]
+  109 |     s32 ret;
+      |         ^~~
+/__w/RVLoader/RVLoader/installer/source/systitles.cpp: In function 'u8* readSharedContent(const u8*, u32*)':
+/__w/RVLoader/RVLoader/installer/source/systitles.cpp:136:9: warning: unused variable 'ret' [-Wunused-variable]
+  136 |     s32 ret;
+      |         ^~~
+debug.c
+/__w/RVLoader/RVLoader/installer/source/debug.c: In function 'Debug':
+/__w/RVLoader/RVLoader/installer/source/debug.c:26:9: warning: unused variable 'i' [-Wunused-variable]
+   26 |     int i;
+      |         ^
+rijndael.c
+/__w/RVLoader/RVLoader/installer/source/rijndael.c: In function 'aes_set_key':
+/__w/RVLoader/RVLoader/installer/source/rijndael.c:337:14: warning: pointer targets in passing argument 3 of 'gkey' differ in signedness [-Wpointer-sign]
+  337 |   gkey(4, 4, key);
+      |              ^~~
+      |              |
+      |              unsigned char *
+/__w/RVLoader/RVLoader/installer/source/rijndael.c:170:31: note: expected 'char *' but argument is of type 'unsigned char *'
+  170 | void gkey(int nb,int nk,char *key)
+      |                         ~~~~~~^~~
+/__w/RVLoader/RVLoader/installer/source/rijndael.c: In function 'aes_decrypt':
+/__w/RVLoader/RVLoader/installer/source/rijndael.c:357:13: warning: pointer targets in passing argument 1 of 'decrypt' differ in signedness [-Wpointer-sign]
+  357 |     decrypt(block);
+      |             ^~~~~
+      |             |
+      |             unsigned char *
+/__w/RVLoader/RVLoader/installer/source/rijndael.c:289:20: note: expected 'char *' but argument is of type 'unsigned char *'
+  289 | void decrypt(char *buff)
+      |              ~~~~~~^~~~
+/__w/RVLoader/RVLoader/installer/source/rijndael.c: In function 'aes_encrypt':
+/__w/RVLoader/RVLoader/installer/source/rijndael.c:391:13: warning: pointer targets in passing argument 1 of 'encrypt' differ in signedness [-Wpointer-sign]
+  391 |     encrypt(block);
+      |             ^~~~~
+      |             |
+      |             unsigned char *
+/__w/RVLoader/RVLoader/installer/source/rijndael.c:242:20: note: expected 'char *' but argument is of type 'unsigned char *'
+  242 | void encrypt(char *buff)
+      |              ~~~~~~^~~~
+sha1.c
+usbstorage.c
+linking ... installer.elf
+output ... installer.dol
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/installer'
+ 
+Building RVLoader discloader
+ 
+make -C discloader
+make[1]: Entering directory '/__w/RVLoader/RVLoader/discloader'
+ 
+Building asmPatches
+ 
+make[2]: Entering directory '/__w/RVLoader/RVLoader/discloader/asmPatches'
+ ASSEMBLE    source/PADReadPatch.s
+ STRIP       PADReadPatch.elf
+ ASSEMBLE    source/runInSupervisorMode.s
+ STRIP       runInSupervisorMode.elf
+ ASSEMBLE    source/setIOSMemIBAT.s
+ STRIP       setIOSMemIBAT.elf
+make[2]: Leaving directory '/__w/RVLoader/RVLoader/discloader/asmPatches'
+apploader.cpp
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp: In function 'void patch_NoDiscinDrive(void*, u32)':
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:246:19: warning: comparison of integer expressions of different signedness: 'int' and 'u32' {aka 'unsigned int'} [-Wsign-compare]
+  246 |     for (n = 0; n < len - sizeof oldcode; n += 4) // n is not 4 aligned here, so you can get an out of buffer thing
+      |                 ~~^~~~~~~~~~~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:248:27: warning: pointer of type 'void *' used in arithmetic [-Wpointer-arith]
+  248 |         if (memcmp(buffer + n, (void *)oldcode, sizeof oldcode) == 0)
+      |                    ~~~~~~~^~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:249:27: warning: pointer of type 'void *' used in arithmetic [-Wpointer-arith]
+  249 |             memcpy(buffer + n, (void *)newcode, sizeof newcode);
+      |                    ~~~~~~~^~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp: In function 'bool maindolpatches(void*, int, u8)':
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:342:13: warning: unused variable 'i' [-Wunused-variable]
+  342 |         u32 i;
+      |             ^
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp: In function 'bool Remove_001_Protection(void*, int)':
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:376:34: warning: pointer of type 'void *' used in arithmetic [-Wpointer-arith]
+  376 |     u8 *Addr_end = (u8*)(Address + Size);
+      |                          ~~~~~~~~^~~~~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp: In function 'void Anti_002_fix(void*, int)':
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:393:30: warning: pointer of type 'void *' used in arithmetic [-Wpointer-arith]
+  393 |     void *Addr_end = Address + Size;
+      |                      ~~~~~~~~^~~~~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:395:29: warning: pointer of type 'void *' used in arithmetic [-Wpointer-arith]
+  395 |     while (Addr <= Addr_end - sizeof SearchPattern)
+      |                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:399:14: warning: pointer of type 'void *' used in arithmetic [-Wpointer-arith]
+  399 |         Addr += 4;
+      |         ~~~~~^~~~
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp: At global scope:
+/__w/RVLoader/RVLoader/discloader/source/apploader.cpp:239:13: warning: 'void patch_NoDiscinDrive(void*, u32)' defined but not used [-Wunused-function]
+  239 | static void patch_NoDiscinDrive(void *buffer, u32 len)
+      |             ^~~~~~~~~~~~~~~~~~~
+main.cpp
+disc.c
+wdvd.c
+/__w/RVLoader/RVLoader/discloader/source/wdvd.c: In function 'WDVD_Read':
+/__w/RVLoader/RVLoader/discloader/source/wdvd.c:261:41: warning: format '%X' expects argument of type 'unsigned int', but argument 2 has type 'void *' [-Wformat=]
+  261 |     if(!hideLines) printf("WDVD_Read(%08X, %08X, %08x)\n", buf, len, (u32)(offset >> 2));
+      |                                      ~~~^                  ~~~
+      |                                         |                  |
+      |                                         unsigned int       void *
+      |                                      %08p
+usbstorage.c
+linking ... discloader.elf
+output ... discloader.dol
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/discloader'
+ 
+Building RVLoader codehandler
+ 
+make -C codehandler
+make[1]: Entering directory '/__w/RVLoader/RVLoader/codehandler'
+ COMPILE     codehandler.s
+ STRIP       codehandler.s
+ OBJCOPY     codehandler.s
+ COMPILE     codehandleronly.s
+ STRIP       codehandleronly.s
+ OBJCOPY     codehandleronly.s
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/codehandler'
+ 
+Building RVLoader readROMPatch
+ 
+make -C readROMPatch
+make[1]: Entering directory '/__w/RVLoader/RVLoader/readROMPatch'
+font_western.bin
+bin2s -a 32 /__w/RVLoader/RVLoader/readROMPatch/data/font_western.bin | /opt/devkitpro/devkitPPC/bin/powerpc-eabi-as -o font_western.bin.o
+{standard input}: Assembler messages:
+{standard input}: Warning: end of file in comment; newline inserted
+echo "extern const u8" `(echo font_western.bin | sed -e 's/^\([0-9]\)/_\1/' -e 's/[^A-Za-z0-9_]/_/g')`"_end[];" > `(echo font_western.bin | tr . _)`.h
+echo "extern const u8" `(echo font_western.bin | sed -e 's/^\([0-9]\)/_\1/' -e 's/[^A-Za-z0-9_]/_/g')`"[];" >> `(echo font_western.bin | tr . _)`.h
+echo "extern const u32" `(echo font_western.bin | sed -e 's/^\([0-9]\)/_\1/' -e 's/[^A-Za-z0-9_]/_/g')`_size";" >> `(echo font_western.bin | tr . _)`.h
+ ASSEMBLE    start.S
+ COMPILE     main.c
+  LINK      readROM.elf
+/opt/devkitpro/devkitPPC/bin/powerpc-eabi-gcc -g -o readROM.elf -mcpu=750 -mno-eabi -mhard-float -n -nostartfiles -nostdlib -Wl,-gc-sections -z noexecstack -Wl,-Map,readROM.elf.map -Wl,-Tlinker.ld font_western.bin.o start.o main.o 
+  OBJCPY    readROM.bin
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/readROMPatch'
+ 
+Building RVLoader main
+ 
+make -C main
+make[1]: Entering directory '/__w/RVLoader/RVLoader/main'
+discloader.dol
+dolbooter.bin
+poppins.ttf
+readROM.bin
+stub.bin
+wiitdb.txt.bz2
+ash.cpp
+config.cpp
+discAnim.cpp
+genpad.cpp
+gui.cpp
+hex.cpp
+hiidra.cpp
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp: In function 'int getKernelSize(u32*)':
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:391:24: warning: converting a packed 'TitleMetaData' pointer (alignment 1) to a 'signed_blob' {aka 'unsigned int'} pointer (alignment 4) may result in an unaligned pointer value [-Waddress-of-packed-member]
+  391 |     r = ES_GetStoredTMD(TitleID_IOS58, (signed_blob*)TMD, TMDSize);
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /__w/RVLoader/RVLoader/main/source/hiidra.cpp:23:
+/__w/RVLoader/RVLoader/main/include/systitles.h:24:1: note: defined here
+   24 | {
+      | ^
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp: In function 'int loadKernel(char*, u32*, u32*)':
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:469:24: warning: converting a packed 'TitleMetaData' pointer (alignment 1) to a 'signed_blob' {aka 'unsigned int'} pointer (alignment 4) may result in an unaligned pointer value [-Waddress-of-packed-member]
+  469 |     r = ES_GetStoredTMD(TitleID_IOS58, (signed_blob*)TMD, TMDSize);
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/include/systitles.h:24:1: note: defined here
+   24 | {
+      | ^
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:520:37: warning: comparison of integer expressions of different signedness: 's32' {aka 'int'} and 'u32' {aka 'unsigned int'} [-Wsign-compare]
+  520 |     if (IOS_Read(kfd, kernel, size) != size) {
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp: In function 'int loadIOSModules()':
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:554:24: warning: converting a packed 'TitleMetaData' pointer (alignment 1) to a 'signed_blob' {aka 'unsigned int'} pointer (alignment 4) may result in an unaligned pointer value [-Waddress-of-packed-member]
+  554 |     r = ES_GetStoredTMD(TitleID_IOS58, (signed_blob*)TMD, TMDSize);
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/include/systitles.h:24:1: note: defined here
+   24 | {
+      | ^
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp: In function 'void copyWBFSData(const char*)':
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:844:9: warning: unused variable 'majorTitleID' [-Wunused-variable]
+  844 |     u64 majorTitleID;
+      |         ^~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp: In function 'void* bootHiidraThread(void*)':
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:1009:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 1009 |     for (int i = 0; i < sizeof(modulesUSBSize) / sizeof(u32); i++) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:910:9: warning: unused variable 'gameIDU32' [-Wunused-variable]
+  910 |     u32 gameIDU32 = *(u32*)((u32)arg + sizeof(HIIDRA_CFG));
+      |         ^~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/hiidra.cpp:914:17: warning: unused variable '__bt' [-Wunused-variable]
+  914 |     static char __bt[] ATTRIBUTE_ALIGN(32) = "/dev/usb/oh1/57e/305";
+      |                 ^~~~
+luasupport.cpp
+main.cpp
+/__w/RVLoader/RVLoader/main/source/main.cpp:119:18: warning: '__myArena2Lo' initialized and declared 'extern'
+  119 | extern "C" void* __myArena2Lo = __mem2_end;
+      |                  ^~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/main.cpp: In function 'int main(int, char**)':
+/__w/RVLoader/RVLoader/main/source/main.cpp:315:22: warning: unused variable 'dummyPMS2' [-Wunused-variable]
+  315 |         volatile u16 dummyPMS2 = PMS2::getBatDesignCapacity();
+      |                      ^~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/main.cpp:382:13: warning: unused variable 'down' [-Wunused-variable]
+  382 |         int down = PAD_ButtonsDown(0);
+      |             ^~~~
+/__w/RVLoader/RVLoader/main/source/main.cpp:161:13: warning: unused variable 'mainTDF' [-Wunused-variable]
+  161 |     TPLFile mainTDF;
+      |             ^~~~~~~
+/__w/RVLoader/RVLoader/main/source/main.cpp:162:11: warning: unused variable 'mem1Max' [-Wunused-variable]
+  162 |     float mem1Max = (float)SYS_GetArena1Size() / 1048576.0f;
+      |           ^~~~~~~
+/__w/RVLoader/RVLoader/main/source/main.cpp:163:11: warning: unused variable 'mem2Max' [-Wunused-variable]
+  163 |     float mem2Max = (float)SYS_GetArena2Size() / 1048576.0f;
+      |           ^~~~~~~
+patches.cpp
+safemenu.cpp
+/__w/RVLoader/RVLoader/main/source/safemenu.cpp: In function 'void safeMenu()':
+/__w/RVLoader/RVLoader/main/source/safemenu.cpp:15:8: warning: unused variable 'i2c_error' [-Wunused-variable]
+   15 |     u8 i2c_error;
+      |        ^~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/safemenu.cpp:26:7: warning: unused variable 'menus' [-Wunused-variable]
+   26 |     } menus;
+      |       ^~~~~
+system.cpp
+/__w/RVLoader/RVLoader/main/source/system.cpp: In function 'bool initFAT()':
+/__w/RVLoader/RVLoader/main/source/system.cpp:180:10: warning: unused variable 'usbInserted' [-Wunused-variable]
+  180 |     bool usbInserted = false;
+      |          ^~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/system.cpp: In function 'void bootDOL(const char*, const char*, bool)':
+/__w/RVLoader/RVLoader/main/source/system.cpp:271:12: warning: unused variable 'size' [-Wunused-variable]
+  271 |     size_t size;
+      |            ^~~~
+/__w/RVLoader/RVLoader/main/source/system.cpp: In function 'void bootGCGame(NIN_CFG)':
+/__w/RVLoader/RVLoader/main/source/system.cpp:319:12: warning: unused variable 'size' [-Wunused-variable]
+  319 |     size_t size;
+      |            ^~~~
+/__w/RVLoader/RVLoader/main/source/system.cpp: In function 'u32 relocateDolFromFile(std::string, __argv*, bool)':
+/__w/RVLoader/RVLoader/main/source/system.cpp:461:16: warning: converting to non-pointer type 'u32' {aka 'unsigned int'} from NULL [-Wconversion-null]
+  461 |         return NULL;
+      |                ^~~~
+/__w/RVLoader/RVLoader/main/source/system.cpp: In function 'u32 relocateElfFromFile(std::string, __argv*, bool)':
+/__w/RVLoader/RVLoader/main/source/system.cpp:525:16: warning: converting to non-pointer type 'u32' {aka 'unsigned int'} from NULL [-Wconversion-null]
+  525 |         return NULL;
+      |                ^~~~
+/__w/RVLoader/RVLoader/main/source/system.cpp: At global scope:
+/__w/RVLoader/RVLoader/main/source/system.cpp:101:13: warning: 'bool patchISFS(bool)' defined but not used [-Wunused-function]
+  101 | static bool patchISFS(bool patch) {
+      |             ^~~~~~~~~
+systitles.cpp
+theme.cpp
+/__w/RVLoader/RVLoader/main/source/theme.cpp: In function 'int lua_Theme_getThemes(lua_State*)':
+/__w/RVLoader/RVLoader/main/source/theme.cpp:54:30: warning: the address of 'dirent::d_name' will never be NULL [-Waddress]
+   54 |             if (dirp->d_name == NULL)
+      |                              ^
+In file included from /opt/devkitpro/devkitPPC/powerpc-eabi/include/dirent.h:39,
+                 from /__w/RVLoader/RVLoader/main/source/theme.cpp:3:
+/opt/devkitpro/devkitPPC/powerpc-eabi/include/sys/dirent.h:27:17: note: 'dirent::d_name' declared here
+   27 |         char    d_name[NAME_MAX+1];
+      |                 ^~~~~~
+/__w/RVLoader/RVLoader/main/source/theme.cpp: In function 'int lua_Theme_getBackgrounds(lua_State*)':
+/__w/RVLoader/RVLoader/main/source/theme.cpp:141:30: warning: the address of 'dirent::d_name' will never be NULL [-Waddress]
+  141 |             if (dirp->d_name == NULL)
+      |                              ^
+/opt/devkitpro/devkitPPC/powerpc-eabi/include/sys/dirent.h:27:17: note: 'dirent::d_name' declared here
+   27 |         char    d_name[NAME_MAX+1];
+      |                 ^~~~~~
+virtualsysconf.cpp
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp: In function 's32 SYSCONF::Get(const char*, void*, u32)':
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp:84:15: warning: comparison of integer expressions of different signedness: 's32' {aka 'int'} and 'u32' {aka 'unsigned int'} [-Wsign-compare]
+   84 |         if(len>length) return CONF_ETOOBIG;
+      |            ~~~^~~~~~~
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp: In function 's32 SYSCONF::CONF_Set(const char*, void*, u32)':
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp:115:16: warning: comparison of integer expressions of different signedness: 's32' {aka 'int'} and 'u32' {aka 'unsigned int'} [-Wsign-compare]
+  115 |         if(len != length) return CONF_ETOOBIG;
+      |            ~~~~^~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp: In function 's32 SYSCONF::GetPadDevices(conf_pads*)':
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp:142:16: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+  142 |         if(res < sizeof(conf_pads)) return CONF_EBADVALUE;
+      |            ~~~~^~~~~~~~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp: In function 's32 SYSCONF::injectGC2Wiimote()':
+/__w/RVLoader/RVLoader/main/source/virtualsysconf.cpp:156:13: warning: unused variable 'res' [-Wunused-variable]
+  156 |         int res;
+      |             ^~~
+chan.cpp
+cheats.cpp
+gc.cpp
+gcsave.cpp
+hb.cpp
+titles.cpp
+vc.cpp
+wad.cpp
+wii.cpp
+wiitdb.cpp
+guigamesview.cpp
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp: In static member function 'static int GuiGamesView::lua_drawGameCover(lua_State*)':
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp:503:20: warning: unused variable 'gamesDatabase' [-Wunused-variable]
+  503 |     GamesDatabase* gamesDatabase = (GamesDatabase*)lua_touserdata(L, -1);
+      |                    ^~~~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp:510:19: warning: unused variable 'thisView' [-Wunused-variable]
+  510 |     GuiGamesView* thisView = (GuiGamesView*)lua_touserdata(L, -1);
+      |                   ^~~~~~~~
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp: In static member function 'static int GuiGamesView::lua_drawGameSaveIcon(lua_State*)':
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp:729:28: warning: unused variable 'gc' [-Wunused-variable]
+  729 |             GameContainer& gc = gamesList->at(idx);
+      |                            ^~
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp:684:10: warning: unused variable 'coverWidth' [-Wunused-variable]
+  684 |     int* coverWidth = (int*)lua_touserdata(L, -1);
+      |          ^~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp:687:10: warning: unused variable 'coverHeight' [-Wunused-variable]
+  687 |     int* coverHeight = (int*)lua_touserdata(L, -1);
+      |          ^~~~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/gui/guigamesview.cpp:696:19: warning: unused variable 'thisView' [-Wunused-variable]
+  696 |     GuiGamesView* thisView = (GuiGamesView*)lua_touserdata(L, -1);
+      |                   ^~~~~~~~
+guihbview.cpp
+guiluaelement.cpp
+threadsprofiler.cpp
+utils.cpp
+luaanimlib.cpp
+luagcpluslib.cpp
+luagfxlib.cpp
+/__w/RVLoader/RVLoader/main/source/luasupport/luagfxlib.cpp: In function 'int lua_Gfx_drawRectangleFromCorners(lua_State*)':
+/__w/RVLoader/RVLoader/main/source/luasupport/luagfxlib.cpp:87:9: warning: unused variable 'rgba' [-Wunused-variable]
+   87 |     u32 rgba = luaL_checkinteger(L, 2);
+      |         ^~~~
+luaguilib.cpp
+luapadlib.cpp
+luapms2lib.cpp
+luasfxlib.cpp
+luasyslib.cpp
+luatimelib.cpp
+luauamplib.cpp
+luautils.cpp
+ave.cpp
+gcplus.cpp
+hud.cpp
+mx.cpp
+pms2.cpp
+rvldd.cpp
+uamp.cpp
+wifi.cpp
+i2c.c
+rijndael.c
+/__w/RVLoader/RVLoader/main/source/rijndael.c: In function 'aes_set_key':
+/__w/RVLoader/RVLoader/main/source/rijndael.c:340:14: warning: pointer targets in passing argument 3 of 'gkey' differ in signedness [-Wpointer-sign]
+  340 |   gkey(4, 4, key);
+      |              ^~~
+      |              |
+      |              unsigned char *
+/__w/RVLoader/RVLoader/main/source/rijndael.c:173:31: note: expected 'char *' but argument is of type 'unsigned char *'
+  173 | void gkey(int nb,int nk,char *key)
+      |                         ~~~~~~^~~
+/__w/RVLoader/RVLoader/main/source/rijndael.c: In function 'aes_decrypt':
+/__w/RVLoader/RVLoader/main/source/rijndael.c:360:13: warning: pointer targets in passing argument 1 of 'decrypt' differ in signedness [-Wpointer-sign]
+  360 |     decrypt(block);
+      |             ^~~~~
+      |             |
+      |             unsigned char *
+/__w/RVLoader/RVLoader/main/source/rijndael.c:292:20: note: expected 'char *' but argument is of type 'unsigned char *'
+  292 | void decrypt(char *buff)
+      |              ~~~~~~^~~~
+/__w/RVLoader/RVLoader/main/source/rijndael.c: In function 'aes_decrypt_file':
+/__w/RVLoader/RVLoader/main/source/rijndael.c:405:13: warning: pointer targets in passing argument 1 of 'decrypt' differ in signedness [-Wpointer-sign]
+  405 |     decrypt(block);
+      |             ^~~~~
+      |             |
+      |             unsigned char *
+/__w/RVLoader/RVLoader/main/source/rijndael.c:292:20: note: expected 'char *' but argument is of type 'unsigned char *'
+  292 | void decrypt(char *buff)
+      |              ~~~~~~^~~~
+/__w/RVLoader/RVLoader/main/source/rijndael.c:406:9: warning: unused variable 'ctext_ptr' [-Wunused-variable]
+  406 |     u8 *ctext_ptr;
+      |         ^~~~~~~~~
+/__w/RVLoader/RVLoader/main/source/rijndael.c: In function 'aes_encrypt':
+/__w/RVLoader/RVLoader/main/source/rijndael.c:462:13: warning: pointer targets in passing argument 1 of 'encrypt' differ in signedness [-Wpointer-sign]
+  462 |     encrypt(block);
+      |             ^~~~~
+      |             |
+      |             unsigned char *
+/__w/RVLoader/RVLoader/main/source/rijndael.c:245:20: note: expected 'char *' but argument is of type 'unsigned char *'
+  245 | void encrypt(char *buff)
+      |              ~~~~~~^~~~
+sha1.c
+usbstorage.c
+card_init.c
+card_io.c
+crc.c
+frame.c
+sdio_init.c
+sdio_io.c
+sdhci.c
+linking ... main.elf
+/opt/devkitpro/devkitPPC/bin/../lib/gcc/powerpc-eabi/13.2.0/../../../../powerpc-eabi/bin/ld: cannot open linker script file libogc_common.ld: No such file or directory
+collect2: error: ld returned 1 exit status
+make[2]: *** [/opt/devkitpro/devkitPPC/wii_rules:31: /__w/RVLoader/RVLoader/main/main.elf] Error 1
+make[1]: *** [Makefile:129: build] Error 2
+make[1]: Leaving directory '/__w/RVLoader/RVLoader/main'
+make: *** [Makefile:59: main] Error 2
