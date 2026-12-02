@@ -18,6 +18,13 @@ jobs:
       with:
         submodules: recursive
 
+    - name: Compilar audiogc con el devkitPPC actual
+      shell: bash
+      run: |
+        make -C extras/audiogc SHELL=/bin/bash LIBOGC_VER=libogc PLATFORM=wii
+        cp extras/audiogc/bin/libaudiogc.a libs/lib/libaudiogc.a
+        cmp -s extras/audiogc/include/audiogc.hpp libs/include/audiogc.hpp || cp extras/audiogc/include/audiogc.hpp libs/include/audiogc.hpp
+
     - name: Make
       shell: bash
       run: |

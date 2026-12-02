@@ -1,0 +1,3 @@
+Código fuente de audiogc (https://github.com/HTV04/audiogc, commit cd55305, licencia MIT).
+Se compila en GitHub Actions con el devkitPPC actual y reemplaza a libs/lib/libaudiogc.a,
+que venía precompilada con GCC 13 y no es compatible con el libstdc++/libogc actuales.

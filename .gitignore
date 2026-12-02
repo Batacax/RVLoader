@@ -18,3 +18,6 @@ discloader/asmPatches/out
 
 # Temas generados por tools/generar-temas.sh
 driveRoot/rvloader/themes/Estilo-*/
+
+extras/audiogc/build/
+extras/audiogc/bin/
