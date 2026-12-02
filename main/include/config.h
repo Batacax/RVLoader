@@ -20,7 +20,10 @@ class Config {
         void parseValue(const std::string& key, const std::string& val);
 
     public:
-        void open(const char* filepath);
+        bool open(const char* filepath);
+        // Copia las entradas de otra configuracion. Si overwrite es false solo
+        // agrega las que faltan. skipPrefixes: claves que nunca se copian.
+        void mergeFrom(const Config& other, bool overwrite, const char* const* skipPrefixes = NULL);
         void save(const char* filepath);
         void save();
         void close();

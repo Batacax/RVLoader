@@ -2,6 +2,8 @@ require 'scripts/i18n'
 require 'scripts/enum'
 require 'scripts/class'
 require 'scripts/menuSystem'
+require 'scripts/gameConfigMenu'
+require 'scripts/layouts'
 require 'scripts/gc2wiimote'
 require 'scripts/gc+map'
 require 'scripts/topbarcmd'
@@ -54,97 +56,9 @@ function init()
     SETTINGS_WIN_HEIGHT = 300
     SETTINGS_SIDE_MARGIN = 16
 
-    if GamesView.getGamesType() == GamesView.gameType.GC_GAME then
-        menuSystem:addYesNoEntry("Force progressive", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addYesNoEntry("Force widescreen", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addYesNoEntry("Force RVL-DD stretching", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addYesNoEntry("Native SI", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addEntry("Video mode", false)
-        menuSystem:addEntryOption("Auto", GamesView.nintendont.VIDEO_AUTO)
-        menuSystem:addEntryOption("NTSC", GamesView.nintendont.VIDEO_NTSC)
-        menuSystem:addEntryOption("PAL50", GamesView.nintendont.VIDEO_PAL50)
-        menuSystem:addEntryOption("PAL60", GamesView.nintendont.VIDEO_PAL60)
-        menuSystem:addEntryOption("MPAL", GamesView.nintendont.VIDEO_MPAL)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addEntry("Language", false)
-        menuSystem:addEntryOption("Auto", GamesView.nintendont.LANG_AUTO)
-        menuSystem:addEntryOption("English", GamesView.nintendont.LANG_ENGLISH)
-        menuSystem:addEntryOption("German", GamesView.nintendont.LANG_GERMAN)
-        menuSystem:addEntryOption("French", GamesView.nintendont.LANG_FRENCH)
-        menuSystem:addEntryOption("Spanish", GamesView.nintendont.LANG_SPANISH)
-        menuSystem:addEntryOption("Italian", GamesView.nintendont.LANG_ITALIAN)
-        menuSystem:addEntryOption("Dutch", GamesView.nintendont.LANG_DUTCH)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addYesNoEntry("Enable Cheats", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addYesNoEntry("Memory Card Emulation", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addEntry("Max Pads", false)
-        menuSystem:addRangeToOptions(1, 4, 1)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addEntry("Video Width", false)
-        menuSystem:addEntryOption("Auto", 0)
-        menuSystem:addRangeToOptions(640, 720, 1)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        if Gcp.isV2() then
-            menuSystem:addEntry("Configure GC+2.0 map", false)
-            menuSystem:setEntrySelectAction(activateGCPMapping)
-        end
-    elseif GamesView.getGamesType() == GamesView.gameType.WII_GAME then
-        -- Idioma del juego: 0 = automatico; 1..8 = codigo de idioma de la Wii + 1
-        menuSystem:addEntry("Game Language", false)
-        menuSystem:addEntryOption("Auto", 0)
-        menuSystem:addEntryOption("Japanese", 1)
-        menuSystem:addEntryOption("English", 2)
-        menuSystem:addEntryOption("German", 3)
-        menuSystem:addEntryOption("French", 4)
-        menuSystem:addEntryOption("Spanish", 5)
-        menuSystem:addEntryOption("Italian", 6)
-        menuSystem:addEntryOption("Dutch", 7)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addEntry("Enable WiFi", false)
-        menuSystem:addEntryOption("Auto", GamesView.hiidra.WIFI_AUTO)
-        menuSystem:addEntryOption("Yes", GamesView.hiidra.WIFI_ON)
-        menuSystem:addEntryOption("No", GamesView.hiidra.WIFI_OFF)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addYesNoEntry("Enable Bluetooth", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addYesNoEntry("Enable USB saves", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addYesNoEntry("Enable GC2Wiimote", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addEntry("Configure GC2Wiimote", false)
-        menuSystem:setEntrySelectAction(activateGC2WMapping)
-        menuSystem:addYesNoEntry("Patch MX chip", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addEntry("PADRead Mode", false)
-        menuSystem:addEntryOption("Auto", GamesView.hiidra.PADREAD_AUTO)
-        menuSystem:addEntryOption("Bypass", GamesView.hiidra.PADREAD_BYPASS)
-        menuSystem:addEntryOption("Redirect", GamesView.hiidra.PADREAD_REDIRECT)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addEntry("Deflicker Mode", false)
-        menuSystem:addEntryOption("Auto", GamesView.hiidra.DEFLICKER_AUTO)
-        menuSystem:addEntryOption("OFF (Safe)", GamesView.hiidra.DEFLICKER_OFF)
-        menuSystem:addEntryOption("OFF (Extended)", GamesView.hiidra.DEFLICKER_OFF_EXTENDED)
-        menuSystem:addEntryOption("ON (Low)", GamesView.hiidra.DEFLICKER_ON_LOW)
-        menuSystem:addEntryOption("ON (Medium)", GamesView.hiidra.DEFLICKER_ON_MEDIUM)
-        menuSystem:addEntryOption("ON (High)", GamesView.hiidra.DEFLICKER_ON_HIGH)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addYesNoEntry("Enable Cheats", false, GamesView.config.YES, GamesView.config.NO)
-        menuSystem:addEntry("Cheats Hooktype", false)
-        menuSystem:addEntryOption("VBI", GamesView.hiidra.HOOKTYPE_VBI)
-        menuSystem:addEntryOption("KPADRead", GamesView.hiidra.HOOKTYPE_KPADRead)
-        menuSystem:addEntryOption("Joypad", GamesView.hiidra.HOOKTYPE_Joypad)
-        menuSystem:addEntryOption("GXDraw", GamesView.hiidra.HOOKTYPE_GXDraw)
-        menuSystem:addEntryOption("GXFlush", GamesView.hiidra.HOOKTYPE_GXFlush)
-        menuSystem:addEntryOption("OSSleepThread", GamesView.hiidra.HOOKTYPE_OSSleepThread)
-        menuSystem:addEntryOption("AXNextFrame", GamesView.hiidra.HOOKTYPE_AXNextFrame)
-        menuSystem:setEntryIncreaseAction(menuSystem.increaseEntryValue)
-        menuSystem:setEntryDecreaseAction(menuSystem.decreaseEntryValue)
-        menuSystem:addEntry("Configure cheats", false)
-        menuSystem:setEntrySelectAction(activateCheatsConfig)
+    local gamesType = GamesView.getGamesType()
+    if gamesType == GamesView.gameType.GC_GAME or gamesType == GamesView.gameType.WII_GAME then
+        buildGameConfigMenu(menuSystem, gamesType, GamesView, false)
     elseif GamesView.getGamesType() == GamesView.gameType.WII_CHANNEL then
         menuSystem:addEntry("Enable WiFi", false)
         menuSystem:addEntryOption("Auto", GamesView.hiidra.WIFI_AUTO)
@@ -244,6 +158,8 @@ function init()
 
     initGC2WiimoteConf()
     initGCPMapConf()
+
+    layoutInit()
 end
 
 function activateGCPMapping(index)
@@ -293,39 +209,9 @@ function draw(onFocus)
         end
     end
 
-    Gfx.pushMatrix()
-    local rowWidth = gamesPerRow * coverWidth + (gamesPerRow - 1) * gridGapX + 2 * selectorBorder
-    local colHeight = 2 * coverHeight + gridGapY + 2 * selectorBorder
-    Gfx.translate((getDimensions()[1] - rowWidth) / 2, 0)
-    if onFocus then
-        local oldAlignment = Gfx.getFontVerticalAlignment(fonts[20])
-        Gfx.setFontVerticalAlignment(fonts[20], Gfx.TOP_ALIGN)
-        Gfx.print(fonts[20], 0, 0, GamesView.getGameName(selectedGame))
-        Gfx.setFontVerticalAlignment(fonts[20], oldAlignment)
-    end
-    Gfx.translate(0, 28)
-    Gfx.pushScissorBox(rowWidth, colHeight)
-    Gfx.translate(selectorBorder, selectorBorder)
-    Gfx.translate(-columnScroll * (coverWidth + gridGapX), 0)
-    for i = 0, (gamesCount - 1) do
-        local x = 0
-        local y = 0
-        if i < gamesPerPage then
-            x = (i % gamesPerRow) * (coverWidth + gridGapX)
-            y = (i // gamesPerRow) * (coverHeight + gridGapY)
-        else
-            x = (gamesPerRow + (i - gamesPerPage) // 2) * (coverWidth + gridGapX)
-            y = ((i - gamesPerPage) % 2) * (coverHeight + gridGapY)
-        end
+    drawGamesLayout(onFocus)
 
-        if i == selectedGame and onFocus then
-            Gfx.drawRectangle(x - selectorBorder, y - selectorBorder, coverWidth + 2 * selectorBorder, coverHeight + 2 * selectorBorder, Gfx.RGBA8(0x25, 0xcb, 0xf9, 0xff))
-        end
-
-        GamesView.drawGameCover(x, y, i)
-    end
-    Gfx.popScissorBox()
-    Gfx.popMatrix()
+    drawBottomBarBackground()
 
     Gfx.pushMatrix()
     Gfx.translate(SETTINGS_SIDE_MARGIN, getDimensions()[2] - 32 - SETTINGS_SIDE_MARGIN)
@@ -397,74 +283,7 @@ function handleInputs(onFocus)
         end
 
         local down = Pad.gendown(0)
-        local curColumn = 0
-        local curRow = 0
-
-        if selectedGame < gamesPerPage then
-            curColumn = selectedGame % gamesPerRow
-            curRow = selectedGame // gamesPerRow
-        else
-            curColumn = gamesPerRow + (selectedGame - gamesPerPage) // 2
-            curRow = (selectedGame - gamesPerPage) % 2
-        end
-
-        if down.BUTTON_RIGHT then
-            if (curColumn == columnScroll + gamesPerRow - 1) and (columnScroll + gamesPerRow < columnsCount) then
-                columnScroll = columnScroll + 1
-            end
-            local nextSelGame = 0
-            if selectedGame < gamesPerRow - 1 then
-                nextSelGame = selectedGame + 1
-            elseif selectedGame == gamesPerRow - 1 then
-                nextSelGame = selectedGame + gamesPerRow + 1
-            elseif selectedGame < gamesPerPage - 1 then
-                nextSelGame = selectedGame + 1
-            else
-                nextSelGame = selectedGame + 2
-            end
-            if nextSelGame < gamesCount then
-                selectedGame = nextSelGame
-            end
-        end
-
-        if down.BUTTON_LEFT then
-            if (curColumn == columnScroll) and (columnScroll > 0) then
-                columnScroll = columnScroll - 1
-            end
-            if selectedGame > gamesPerPage then
-                selectedGame =  selectedGame - 2
-            elseif selectedGame == gamesPerPage then
-                selectedGame = selectedGame - gamesPerRow - 1
-            elseif selectedGame > gamesPerRow then
-                selectedGame = selectedGame - 1
-            elseif selectedGame == gamesPerRow then
-                selectedGame = selectedGame
-            elseif selectedGame > 0 then
-                selectedGame = selectedGame - 1
-            end
-        end
-
-        if down.BUTTON_DOWN and curRow == 0 then
-            --We don't need to check every range because we know curRow value
-            local nextSelGame = 0
-            if selectedGame < gamesPerRow then
-                nextSelGame = selectedGame + gamesPerRow
-            else
-                nextSelGame = selectedGame + 1
-            end
-            if nextSelGame < gamesCount then
-                selectedGame = nextSelGame
-            end
-        end
-
-        if down.BUTTON_UP and curRow == 1 then
-            --We don't need to check every range because we know curRow value
-            if selectedGame > gamesPerPage then
-                selectedGame = selectedGame - 1
-            else
-                selectedGame = selectedGame - gamesPerRow
-            end
-        end
+        handleGamesLayout(down)
 
         if gamesCount > 0 then
             --Boot game if requested
@@ -487,6 +306,115 @@ function handleInputs(onFocus)
                 showingGameConfig = true
                 return
             end
+        end
+    end
+end
+
+-- ===== Acomodo de cuadricula (tema original) =====
+
+function drawGridLayout(onFocus)
+    Gfx.pushMatrix()
+    local rowWidth = gamesPerRow * coverWidth + (gamesPerRow - 1) * gridGapX + 2 * selectorBorder
+    local colHeight = 2 * coverHeight + gridGapY + 2 * selectorBorder
+    Gfx.translate((getDimensions()[1] - rowWidth) / 2, 0)
+    if onFocus then
+        local oldAlignment = Gfx.getFontVerticalAlignment(fonts[20])
+        Gfx.setFontVerticalAlignment(fonts[20], Gfx.TOP_ALIGN)
+        Gfx.print(fonts[20], 0, 0, GamesView.getGameName(selectedGame))
+        Gfx.setFontVerticalAlignment(fonts[20], oldAlignment)
+    end
+    Gfx.translate(0, 28)
+    Gfx.pushScissorBox(rowWidth, colHeight)
+    Gfx.translate(selectorBorder, selectorBorder)
+    Gfx.translate(-columnScroll * (coverWidth + gridGapX), 0)
+    for i = 0, (gamesCount - 1) do
+        local x = 0
+        local y = 0
+        if i < gamesPerPage then
+            x = (i % gamesPerRow) * (coverWidth + gridGapX)
+            y = (i // gamesPerRow) * (coverHeight + gridGapY)
+        else
+            x = (gamesPerRow + (i - gamesPerPage) // 2) * (coverWidth + gridGapX)
+            y = ((i - gamesPerPage) % 2) * (coverHeight + gridGapY)
+        end
+
+        if i == selectedGame and onFocus then
+            Gfx.drawRectangle(x - selectorBorder, y - selectorBorder, coverWidth + 2 * selectorBorder, coverHeight + 2 * selectorBorder, selectorColor())
+        end
+
+        GamesView.drawGameCover(x, y, i)
+    end
+    Gfx.popScissorBox()
+    Gfx.popMatrix()
+end
+
+function handleGridLayout(down)
+    local curColumn = 0
+    local curRow = 0
+
+    if selectedGame < gamesPerPage then
+        curColumn = selectedGame % gamesPerRow
+        curRow = selectedGame // gamesPerRow
+    else
+        curColumn = gamesPerRow + (selectedGame - gamesPerPage) // 2
+        curRow = (selectedGame - gamesPerPage) % 2
+    end
+
+    if down.BUTTON_RIGHT then
+        if (curColumn == columnScroll + gamesPerRow - 1) and (columnScroll + gamesPerRow < columnsCount) then
+            columnScroll = columnScroll + 1
+        end
+        local nextSelGame = 0
+        if selectedGame < gamesPerRow - 1 then
+            nextSelGame = selectedGame + 1
+        elseif selectedGame == gamesPerRow - 1 then
+            nextSelGame = selectedGame + gamesPerRow + 1
+        elseif selectedGame < gamesPerPage - 1 then
+            nextSelGame = selectedGame + 1
+        else
+            nextSelGame = selectedGame + 2
+        end
+        if nextSelGame < gamesCount then
+            selectedGame = nextSelGame
+        end
+    end
+
+    if down.BUTTON_LEFT then
+        if (curColumn == columnScroll) and (columnScroll > 0) then
+            columnScroll = columnScroll - 1
+        end
+        if selectedGame > gamesPerPage then
+            selectedGame =  selectedGame - 2
+        elseif selectedGame == gamesPerPage then
+            selectedGame = selectedGame - gamesPerRow - 1
+        elseif selectedGame > gamesPerRow then
+            selectedGame = selectedGame - 1
+        elseif selectedGame == gamesPerRow then
+            selectedGame = selectedGame
+        elseif selectedGame > 0 then
+            selectedGame = selectedGame - 1
+        end
+    end
+
+    if down.BUTTON_DOWN and curRow == 0 then
+        --We don't need to check every range because we know curRow value
+        local nextSelGame = 0
+        if selectedGame < gamesPerRow then
+            nextSelGame = selectedGame + gamesPerRow
+        else
+            nextSelGame = selectedGame + 1
+        end
+        if nextSelGame < gamesCount then
+            selectedGame = nextSelGame
+        end
+    end
+
+    if down.BUTTON_UP and curRow == 1 then
+        --We don't need to check every range because we know curRow value
+        if selectedGame > gamesPerPage then
+            selectedGame = selectedGame - 1
+        else
+            selectedGame = selectedGame - gamesPerRow
         end
     end
 end

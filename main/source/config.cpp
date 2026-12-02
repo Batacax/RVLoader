@@ -33,12 +33,12 @@ void Config::parseValue(const std::string& key, const std::string& val) {
     }
 }
 
-void Config::open(const char* filepath) {
+bool Config::open(const char* filepath) {
     if (!filepath)
-        return;
+        return false;
     lastPath = filepath;
     std::ifstream file(filepath);
-    if (!file.is_open()) return;
+    if (!file.is_open()) return false;
 
     std::string line;
     while (std::getline(file, line)) {
@@ -53,6 +53,7 @@ void Config::open(const char* filepath) {
 
         parseValue(key, value);
     }
+    return true;
 }
 
 void Config::save(const char* filepath) {
@@ -170,4 +171,27 @@ void Config::setValue(const char* key, double val) {
         *c = '_';
 
     doubleEntries[tempKey] = val;
+}
+
+static bool keyIsSkipped(const std::string& key, const char* const* skipPrefixes) {
+    if (!skipPrefixes)
+        return false;
+    for (int i = 0; skipPrefixes[i] != NULL; i++) {
+        size_t len = strlen(skipPrefixes[i]);
+        if (key.compare(0, len, skipPrefixes[i]) == 0)
+            return true;
+    }
+    return false;
+}
+
+void Config::mergeFrom(const Config& other, bool overwrite, const char* const* skipPrefixes) {
+    for (auto& val : other.stringEntries)
+        if (!keyIsSkipped(val.first, skipPrefixes) && (overwrite || stringEntries.find(val.first) == stringEntries.end()))
+            stringEntries[val.first] = val.second;
+    for (auto& val : other.intEntries)
+        if (!keyIsSkipped(val.first, skipPrefixes) && (overwrite || intEntries.find(val.first) == intEntries.end()))
+            intEntries[val.first] = val.second;
+    for (auto& val : other.doubleEntries)
+        if (!keyIsSkipped(val.first, skipPrefixes) && (overwrite || doubleEntries.find(val.first) == doubleEntries.end()))
+            doubleEntries[val.first] = val.second;
 }

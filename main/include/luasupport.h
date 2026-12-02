@@ -10,6 +10,7 @@ void luaSetGuiMasterWindow(GuiWindow* win);
 void luaSetGuiParentWindow(GuiWindow* win);
 
 void luaRegisterCustomLibs(lua_State* L);
+void luaRegisterGlobalGameConfigLib(lua_State* L);
 
 void luaRegisterGfxLib(lua_State* L);
 namespace LUALibSfx {

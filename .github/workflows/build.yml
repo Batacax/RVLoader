@@ -23,6 +23,9 @@ jobs:
         make clean
         make
         
+    - name: Generar temas
+      run: sh tools/generar-temas.sh
+
     - name: Upload Artifacts
       uses: actions/upload-artifact@v6
       with:

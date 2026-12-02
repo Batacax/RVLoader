@@ -1,6 +1,7 @@
 #include <gccore.h>
 #include <libgui.h>
 #include <unistd.h>
+#include <sys/stat.h>
 #include <lua.hpp>
 #include <stdexcept>
 #include "titles.h"
@@ -14,6 +15,84 @@
 #include "rvldd.h"
 #include "mx.h"
 #include "wifi.h"
+
+//Agrega gameType, config, nintendont, hiidra y GC2Wiimote a la tabla en el tope de la pila
+static void luaPushGameConfigConstants(lua_State* L) {
+    //Create GamesView.gameType table
+    lua_pushstring(L, "gameType");
+    lua_newtable(L);
+    luaSetTableIntField(L, "GC_GAME", GC_GAME);
+    luaSetTableIntField(L, "WII_GAME", WII_GAME);
+    luaSetTableIntField(L, "WII_CHANNEL", WII_CHANNEL);
+    luaSetTableIntField(L, "WII_VC", WII_VC);
+    lua_settable(L, -3);
+
+    //Create GamesView.config table
+    lua_pushstring(L, "config");
+    lua_newtable(L);
+    luaSetTableIntField(L, "DISABLE", 0);
+    luaSetTableIntField(L, "ENABLE", 1);
+    luaSetTableIntField(L, "NO", 0);
+    luaSetTableIntField(L, "YES", 1);
+    lua_settable(L, -3);
+
+    //Create GamesView.nintendont table
+    lua_pushstring(L, "nintendont");
+    lua_newtable(L);
+    luaSetTableIntField(L, "VIDEO_AUTO", NIN_VID_AUTO);
+    luaSetTableIntField(L, "VIDEO_NTSC", NIN_VID_FORCE | NIN_VID_FORCE_NTSC);
+    luaSetTableIntField(L, "VIDEO_PAL50", NIN_VID_FORCE | NIN_VID_FORCE_PAL50);
+    luaSetTableIntField(L, "VIDEO_PAL60", NIN_VID_FORCE | NIN_VID_FORCE_PAL60);
+    luaSetTableIntField(L, "VIDEO_MPAL", NIN_VID_FORCE | NIN_VID_FORCE_MPAL);
+    luaSetTableIntField(L, "LANG_AUTO", NIN_LAN_AUTO);
+    luaSetTableIntField(L, "LANG_ENGLISH", NIN_LAN_ENGLISH);
+    luaSetTableIntField(L, "LANG_GERMAN", NIN_LAN_GERMAN);
+    luaSetTableIntField(L, "LANG_FRENCH", NIN_LAN_FRENCH);
+    luaSetTableIntField(L, "LANG_SPANISH", NIN_LAN_SPANISH);
+    luaSetTableIntField(L, "LANG_ITALIAN", NIN_LAN_ITALIAN);
+    luaSetTableIntField(L, "LANG_DUTCH", NIN_LAN_DUTCH);
+    lua_settable(L, -3);
+
+    //Create GamesView.hiidra table
+    lua_pushstring(L, "hiidra");
+    lua_newtable(L);
+    luaSetTableIntField(L, "WIFI_OFF", WIFI_OFF);
+    luaSetTableIntField(L, "WIFI_ON", WIFI_ON);
+    luaSetTableIntField(L, "WIFI_AUTO", WIFI_AUTO);
+    luaSetTableIntField(L, "PADREAD_AUTO", HIIDRA_PADREAD_AUTO);
+    luaSetTableIntField(L, "PADREAD_BYPASS", HIIDRA_PADREAD_BYPASS);
+    luaSetTableIntField(L, "PADREAD_REDIRECT", HIIDRA_PADREAD_REDIRECT);
+    luaSetTableIntField(L, "HOOKTYPE_VBI", HIIDRA_HOOKTYPE_VBI);
+    luaSetTableIntField(L, "HOOKTYPE_KPADRead", HIIDRA_HOOKTYPE_KPADRead);
+    luaSetTableIntField(L, "HOOKTYPE_Joypad", HIIDRA_HOOKTYPE_Joypad);
+    luaSetTableIntField(L, "HOOKTYPE_GXDraw", HIIDRA_HOOKTYPE_GXDraw);
+    luaSetTableIntField(L, "HOOKTYPE_GXFlush", HIIDRA_HOOKTYPE_GXFlush);
+    luaSetTableIntField(L, "HOOKTYPE_OSSleepThread", HIIDRA_HOOKTYPE_OSSleepThread);
+    luaSetTableIntField(L, "HOOKTYPE_AXNextFrame", HIIDRA_HOOKTYPE_AXNextFrame);
+    luaSetTableIntField(L, "DEFLICKER_AUTO", HIIDRA_DEFLICKER_AUTO);
+    luaSetTableIntField(L, "DEFLICKER_OFF", HIIDRA_DEFLICKER_OFF);
+    luaSetTableIntField(L, "DEFLICKER_OFF_EXTENDED", HIIDRA_DEFLICKER_OFF_EXTENDED);
+    luaSetTableIntField(L, "DEFLICKER_ON_LOW", HIIDRA_DEFLICKER_ON_LOW);
+    luaSetTableIntField(L, "DEFLICKER_ON_MEDIUM", HIIDRA_DEFLICKER_ON_MEDIUM);
+    luaSetTableIntField(L, "DEFLICKER_ON_HIGH", HIIDRA_DEFLICKER_ON_HIGH);
+    lua_settable(L, -3);
+
+    //Create GamesView.GC2Wiimote
+    lua_pushstring(L, "GC2Wiimote");
+    lua_newtable(L);
+    luaSetTableIntField(L, "EXT_NONE", EXT_NONE);
+    luaSetTableIntField(L, "EXT_NUNCHUK", EXT_NUNCHUK);
+    luaSetTableIntField(L, "EXT_CLASSIC", EXT_CLASSIC);
+    luaSetTableIntField(L, "EXT_MAX", EXT_MAX);
+    luaSetTableIntField(L, "ORIENT_STANDARD", ORIENT_STANDARD);
+    luaSetTableIntField(L, "ORIENT_SIDEWAYS", ORIENT_SIDEWAYS);
+    luaSetTableIntField(L, "ORIENT_MAX", ORIENT_MAX);
+    luaSetTableIntField(L, "IRMODE_DIRECT", IRMODE_DIRECT);
+    luaSetTableIntField(L, "IRMODE_SHIFT", IRMODE_SHIFT);
+    luaSetTableIntField(L, "IRMODE_MAX", IRMODE_MAX);
+    lua_settable(L, -3);
+
+}
 
 GuiGamesView::GuiGamesView(TitleType _titlesType) {
     //Set default cover size
@@ -105,6 +184,8 @@ void GuiGamesView::initLUA() {
         {"saveGameConfig", lua_saveGameConfig},
         {"setGameConfigValue", lua_setGameConfigValue},
         {"getGameConfigValue", lua_getGameConfigValue},
+        {"drawGameCoverEx", lua_drawGameCoverEx},
+        {"releaseGameCover", lua_releaseGameCover},
         {"readGameCheats", lua_readGameCheats},
         {"getCheatNameHash", lua_getCheatNameHash},
         {"openGC2WiimoteGameConfig", lua_openGC2WiimoteGameConfig},
@@ -128,93 +209,13 @@ void GuiGamesView::initLUA() {
     lua_newtable(L); //GamesView
     luaL_setfuncs(L, GuiGamesView_functions, 0);
 
-    //Create GamesView.gameType table
-    lua_pushstring(L, "gameType");
-    lua_newtable(L);
-    luaSetTableIntField(L, "GC_GAME", GC_GAME);
-    luaSetTableIntField(L, "WII_GAME", WII_GAME);
-    luaSetTableIntField(L, "WII_CHANNEL", WII_CHANNEL);
-    luaSetTableIntField(L, "WII_VC", WII_VC);
-    lua_settable(L, -3);
-
-    //Create GamesView.config table
-    lua_pushstring(L, "config");
-    lua_newtable(L);
-    luaSetTableIntField(L, "DISABLE", 0);
-    luaSetTableIntField(L, "ENABLE", 1);
-    luaSetTableIntField(L, "NO", 0);
-    luaSetTableIntField(L, "YES", 1);
-    lua_settable(L, -3);
-
-    //Create GamesView.nintendont table
-    lua_pushstring(L, "nintendont");
-    lua_newtable(L);
-    luaSetTableIntField(L, "VIDEO_AUTO", NIN_VID_AUTO);
-    luaSetTableIntField(L, "VIDEO_NTSC", NIN_VID_FORCE | NIN_VID_FORCE_NTSC);
-    luaSetTableIntField(L, "VIDEO_PAL50", NIN_VID_FORCE | NIN_VID_FORCE_PAL50);
-    luaSetTableIntField(L, "VIDEO_PAL60", NIN_VID_FORCE | NIN_VID_FORCE_PAL60);
-    luaSetTableIntField(L, "VIDEO_MPAL", NIN_VID_FORCE | NIN_VID_FORCE_MPAL);
-    luaSetTableIntField(L, "LANG_AUTO", NIN_LAN_AUTO);
-    luaSetTableIntField(L, "LANG_ENGLISH", NIN_LAN_ENGLISH);
-    luaSetTableIntField(L, "LANG_GERMAN", NIN_LAN_GERMAN);
-    luaSetTableIntField(L, "LANG_FRENCH", NIN_LAN_FRENCH);
-    luaSetTableIntField(L, "LANG_SPANISH", NIN_LAN_SPANISH);
-    luaSetTableIntField(L, "LANG_ITALIAN", NIN_LAN_ITALIAN);
-    luaSetTableIntField(L, "LANG_DUTCH", NIN_LAN_DUTCH);
-    lua_settable(L, -3);
-
-    //Create GamesView.hiidra table
-    lua_pushstring(L, "hiidra");
-    lua_newtable(L);
-    luaSetTableIntField(L, "WIFI_OFF", WIFI_OFF);
-    luaSetTableIntField(L, "WIFI_ON", WIFI_ON);
-    luaSetTableIntField(L, "WIFI_AUTO", WIFI_AUTO);
-    luaSetTableIntField(L, "PADREAD_AUTO", HIIDRA_PADREAD_AUTO);
-    luaSetTableIntField(L, "PADREAD_BYPASS", HIIDRA_PADREAD_BYPASS);
-    luaSetTableIntField(L, "PADREAD_REDIRECT", HIIDRA_PADREAD_REDIRECT);
-    luaSetTableIntField(L, "HOOKTYPE_VBI", HIIDRA_HOOKTYPE_VBI);
-    luaSetTableIntField(L, "HOOKTYPE_KPADRead", HIIDRA_HOOKTYPE_KPADRead);
-    luaSetTableIntField(L, "HOOKTYPE_Joypad", HIIDRA_HOOKTYPE_Joypad);
-    luaSetTableIntField(L, "HOOKTYPE_GXDraw", HIIDRA_HOOKTYPE_GXDraw);
-    luaSetTableIntField(L, "HOOKTYPE_GXFlush", HIIDRA_HOOKTYPE_GXFlush);
-    luaSetTableIntField(L, "HOOKTYPE_OSSleepThread", HIIDRA_HOOKTYPE_OSSleepThread);
-    luaSetTableIntField(L, "HOOKTYPE_AXNextFrame", HIIDRA_HOOKTYPE_AXNextFrame);
-    luaSetTableIntField(L, "DEFLICKER_AUTO", HIIDRA_DEFLICKER_AUTO);
-    luaSetTableIntField(L, "DEFLICKER_OFF", HIIDRA_DEFLICKER_OFF);
-    luaSetTableIntField(L, "DEFLICKER_OFF_EXTENDED", HIIDRA_DEFLICKER_OFF_EXTENDED);
-    luaSetTableIntField(L, "DEFLICKER_ON_LOW", HIIDRA_DEFLICKER_ON_LOW);
-    luaSetTableIntField(L, "DEFLICKER_ON_MEDIUM", HIIDRA_DEFLICKER_ON_MEDIUM);
-    luaSetTableIntField(L, "DEFLICKER_ON_HIGH", HIIDRA_DEFLICKER_ON_HIGH);
-    lua_settable(L, -3);
-
-    //Create GamesView.GC2Wiimote
-    lua_pushstring(L, "GC2Wiimote");
-    lua_newtable(L);
-    luaSetTableIntField(L, "EXT_NONE", EXT_NONE);
-    luaSetTableIntField(L, "EXT_NUNCHUK", EXT_NUNCHUK);
-    luaSetTableIntField(L, "EXT_CLASSIC", EXT_CLASSIC);
-    luaSetTableIntField(L, "EXT_MAX", EXT_MAX);
-    luaSetTableIntField(L, "ORIENT_STANDARD", ORIENT_STANDARD);
-    luaSetTableIntField(L, "ORIENT_SIDEWAYS", ORIENT_SIDEWAYS);
-    luaSetTableIntField(L, "ORIENT_MAX", ORIENT_MAX);
-    luaSetTableIntField(L, "IRMODE_DIRECT", IRMODE_DIRECT);
-    luaSetTableIntField(L, "IRMODE_SHIFT", IRMODE_SHIFT);
-    luaSetTableIntField(L, "IRMODE_MAX", IRMODE_MAX);
-    lua_settable(L, -3);
+    luaPushGameConfigConstants(L);
 
     lua_setglobal(L, "GamesView");
 }
 
-void GuiGamesView::openGameConfig(u32 idx) {
+static void fillGameConfigDefaults(Config& gameConfig, TitleType titlesType) {
     int tempVal;
-    lua_getfield(L, LUA_REGISTRYINDEX, "gamesList");
-    std::vector<GameContainer>* gamesList = (std::vector<GameContainer>*)lua_touserdata(L, -1);
-    lua_pop(L, 1);
-    GameContainer& gc = gamesList->at(idx);
-    //Load settings
-    gameConfig.close(); //Make sure config lists are empty
-    gameConfig.open(gc.confPath.c_str());
-
     //Set default values for missing configs
     switch (titlesType) {
         case GC_GAME:
@@ -342,6 +343,42 @@ void GuiGamesView::openGameConfig(u32 idx) {
         break;
     }
 }
+
+const char* getGlobalGameConfigPath(int type) {
+    return (type == GC_GAME) ? CONFIG_PATH "/global_gc.cfg" : CONFIG_PATH "/global_wii.cfg";
+}
+
+void GuiGamesView::openGameConfig(u32 idx) {
+    int tempVal;
+    lua_getfield(L, LUA_REGISTRYINDEX, "gamesList");
+    std::vector<GameContainer>* gamesList = (std::vector<GameContainer>*)lua_touserdata(L, -1);
+    lua_pop(L, 1);
+    GameContainer& gc = gamesList->at(idx);
+    //Load settings
+    gameConfig.close(); //Make sure config lists are empty
+    bool configExisted = gameConfig.open(gc.confPath.c_str());
+
+    //Configuracion global (solo juegos de Wii y GameCube)
+    if (titlesType == WII_GAME || titlesType == GC_GAME) {
+        Config globalConfig;
+        globalConfig.open(getGlobalGameConfigPath(titlesType));
+        fillGameConfigDefaults(globalConfig, titlesType);
+
+        //Si el juego no tiene la opcion, los juegos ya configurados
+        //conservan su configuracion y los nuevos usan la global
+        if (!gameConfig.getValue("Use global config", &tempVal)) {
+            tempVal = configExisted ? 0 : 1;
+            gameConfig.setValue("Use global config", tempVal);
+        }
+
+        //Trucos y mapeos de GC+ siempre son por juego
+        static const char* const perGameKeys[] = {"Use_global_config", "Enable_Cheats", "Cheats_Hooktype", "Cheat_", "GCPMap_", NULL};
+        gameConfig.mergeFrom(globalConfig, tempVal != 0, perGameKeys);
+    }
+
+    fillGameConfigDefaults(gameConfig, titlesType);
+}
+
 
 void GuiGamesView::loadDefaultGC2WiimoteConfig() {
     memset(&emuConfig, 0, sizeof(WMEmuConfig_t));
@@ -520,6 +557,77 @@ int GuiGamesView::lua_drawGameCover(lua_State* L) {
 
     }
 
+    return 0;
+}
+
+//drawGameCoverEx(x, y, idx, width, height, alpha): dibuja una caratula a cualquier tamano
+int GuiGamesView::lua_drawGameCoverEx(lua_State* L) {
+    int argc = lua_gettop(L);
+    if (argc != 6) {
+        return luaL_error(L, "wrong number of arguments");
+    }
+
+    int x = luaL_checkinteger(L, 1);
+    int y = luaL_checkinteger(L, 2);
+    u32 idx = luaL_checkinteger(L, 3);
+    int w = luaL_checkinteger(L, 4);
+    int h = luaL_checkinteger(L, 5);
+    int alpha = luaL_checkinteger(L, 6);
+
+    lua_getfield(L, LUA_REGISTRYINDEX, "coverWidth");
+    int* coverWidth = (int*)lua_touserdata(L, -1);
+    lua_pop(L, 1);
+    lua_getfield(L, LUA_REGISTRYINDEX, "coverHeight");
+    int* coverHeight = (int*)lua_touserdata(L, -1);
+    lua_pop(L, 1);
+    lua_getfield(L, LUA_REGISTRYINDEX, "gamesList");
+    std::vector<GameContainer>* gamesList = (std::vector<GameContainer>*)lua_touserdata(L, -1);
+    lua_pop(L, 1);
+
+    try {
+        GameContainer& gc = gamesList->at(idx);
+        if (gc.image == NULL) {
+            if (gc.coverPath.size() > 0)
+                gc.image = new GuiImage(gc.coverPath.c_str());
+            else
+                gc.image = dummyCover;
+        }
+        if (gc.image != NULL) {
+            Gfx::pushMatrix();
+            Gfx::translate(x, y);
+            gc.image->setSize(w, h);
+            if (alpha >= 255)
+                gc.image->draw(false);
+            else
+                gc.image->drawAlpha(alpha < 0 ? 0 : alpha);
+            gc.image->setSize(*coverWidth, *coverHeight);
+            Gfx::popMatrix();
+        }
+    } catch (std::out_of_range& e) {
+
+    }
+
+    return 0;
+}
+
+//releaseGameCover(idx): libera la caratula de la memoria (para vistas que no usan drawGameCover)
+int GuiGamesView::lua_releaseGameCover(lua_State* L) {
+    int argc = lua_gettop(L);
+    if (argc != 1) {
+        return luaL_error(L, "wrong number of arguments");
+    }
+    u32 idx = luaL_checkinteger(L, 1);
+    lua_getfield(L, LUA_REGISTRYINDEX, "gamesList");
+    std::vector<GameContainer>* gamesList = (std::vector<GameContainer>*)lua_touserdata(L, -1);
+    lua_pop(L, 1);
+    try {
+        GameContainer& gc = gamesList->at(idx);
+        if (gc.image != NULL && gc.image != dummyCover)
+            delete gc.image;
+        gc.image = NULL;
+    } catch (std::out_of_range& e) {
+
+    }
     return 0;
 }
 
@@ -1660,4 +1768,60 @@ int GuiGamesView::lua_getGCPMapValue(lua_State* L) {
 
     lua_pushinteger(L, ID);
     return 1;
+}
+
+
+/* ---------- GlobalGameConfig: configuracion global de juegos (para Ajustes) ---------- */
+static Config globalGameConfig;
+static int globalGameConfigType = -1;
+
+static int lua_GlobalGameConfig_open(lua_State* L) {
+    if (lua_gettop(L) != 1)
+        return luaL_error(L, "wrong number of arguments");
+    int type = luaL_checkinteger(L, 1);
+    globalGameConfig.close();
+    globalGameConfig.open(getGlobalGameConfigPath(type));
+    fillGameConfigDefaults(globalGameConfig, (TitleType)type);
+    globalGameConfigType = type;
+    return 0;
+}
+
+static int lua_GlobalGameConfig_getValue(lua_State* L) {
+    if (lua_gettop(L) != 1)
+        return luaL_error(L, "wrong number of arguments");
+    int val = 0;
+    globalGameConfig.getValue(luaL_checkstring(L, 1), &val);
+    lua_pushinteger(L, val);
+    return 1;
+}
+
+static int lua_GlobalGameConfig_setValue(lua_State* L) {
+    if (lua_gettop(L) != 2)
+        return luaL_error(L, "wrong number of arguments");
+    globalGameConfig.setValue(luaL_checkstring(L, 1), (int)luaL_checkinteger(L, 2));
+    return 0;
+}
+
+static int lua_GlobalGameConfig_save(lua_State* L) {
+    if (lua_gettop(L) != 0)
+        return luaL_error(L, "wrong number of arguments");
+    if (globalGameConfigType >= 0) {
+        mkdir(CONFIG_PATH, 0777);
+        globalGameConfig.save(getGlobalGameConfigPath(globalGameConfigType));
+    }
+    return 0;
+}
+
+void luaRegisterGlobalGameConfigLib(lua_State* L) {
+    static const luaL_Reg GlobalGameConfig_functions[] = {
+        {"open", lua_GlobalGameConfig_open},
+        {"getValue", lua_GlobalGameConfig_getValue},
+        {"setValue", lua_GlobalGameConfig_setValue},
+        {"save", lua_GlobalGameConfig_save},
+        {NULL, NULL}
+    };
+    lua_newtable(L);
+    luaL_setfuncs(L, GlobalGameConfig_functions, 0);
+    luaPushGameConfigConstants(L);
+    lua_setglobal(L, "GlobalGameConfig");
 }

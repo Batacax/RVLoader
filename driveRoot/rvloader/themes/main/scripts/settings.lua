@@ -9,6 +9,7 @@ require 'scripts/controllersSettings'
 require 'scripts/powerSettings'
 require 'scripts/audioSettings'
 require 'scripts/systemStatus'
+require 'scripts/globalGameSettings'
 
 function settingsEnableSubMenu()
     handlingLeftColumn = false
@@ -32,6 +33,8 @@ function aboutSettings:draw(onFocus)
     self.menuSystem:printLine(string.format("RVLoader v%.1f", Sys.getVersion()))
     self.menuSystem:printLine("Developed by Aurelio")
     self.menuSystem:printLine("Powered by LUA")
+    self.menuSystem:printLine("Versión en español por Batacax")
+    self.menuSystem:printLine("Hecho con vibecoding")
     Gfx.drawImage(self.luaLogo_Img, self.menuSystem.sideMargin, (self.menuSystem.lineI - 1) * self.menuSystem.lineHeight)
     self.menuSystem:finish()
 end
@@ -87,6 +90,10 @@ function init()
     table.insert(settingMenus.menuClasses, loaderSettings)
     table.insert(settingMenus.names, "Controller")
     table.insert(settingMenus.menuClasses, controllerSettings)
+    table.insert(settingMenus.names, "Wii global")
+    table.insert(settingMenus.menuClasses, wiiGlobalSettings)
+    table.insert(settingMenus.names, "GC global")
+    table.insert(settingMenus.menuClasses, gcGlobalSettings)
 
     if PMS2.isConnected() then
         table.insert(settingMenus.names, "Power")

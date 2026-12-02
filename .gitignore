@@ -15,3 +15,6 @@ readROMPatch/*.o
 readROMPatch/font_western_bin.h
 discloader/asmPatches/build
 discloader/asmPatches/out
+
+# Temas generados por tools/generar-temas.sh
+driveRoot/rvloader/themes/Estilo-*/
