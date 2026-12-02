@@ -211,35 +211,37 @@ function draw(onFocus)
 
     drawGamesLayout(onFocus)
 
-    drawBottomBarBackground()
+    if not STYLE.hideBottomBar then
+        drawBottomBarBackground()
 
-    Gfx.pushMatrix()
-    Gfx.translate(SETTINGS_SIDE_MARGIN, getDimensions()[2] - 32 - SETTINGS_SIDE_MARGIN)
-    Gfx.pushScissorBox(getDimensions()[1] - SETTINGS_SIDE_MARGIN, 32)
-    local oldAlignment = Gfx.getFontVerticalAlignment(fonts[SETTING_FONT_SIZE])
-    Gfx.setFontVerticalAlignment(fonts[SETTING_FONT_SIZE], Gfx.CENTER_ALIGN)
-    local tempX = 0
-    Gfx.drawImage(button_a_icon, tempX, 0)
-    tempX = tempX + 40
-    tempX = tempX + Gfx.print(fonts[SETTING_FONT_SIZE], tempX, SETTING_EL_HEIGHT / 2, "Boot game")
-    tempX = tempX + 16
-
-    Gfx.drawImage(button_b_icon, tempX, 0)
-    tempX = tempX + 40
-    tempX = tempX + Gfx.print(fonts[SETTING_FONT_SIZE], tempX, SETTING_EL_HEIGHT / 2, "Configure game")
-    tempX = tempX + 16
-
-    if GamesView.getGamesType() == GamesView.gameType.WII_CHANNEL or GamesView.getGamesType() == GamesView.gameType.WII_VC then
-        Gfx.drawImage(button_y_icon, tempX, 0)
+        Gfx.pushMatrix()
+        Gfx.translate(SETTINGS_SIDE_MARGIN, getDimensions()[2] - 32 - SETTINGS_SIDE_MARGIN)
+        Gfx.pushScissorBox(getDimensions()[1] - SETTINGS_SIDE_MARGIN, 32)
+        local oldAlignment = Gfx.getFontVerticalAlignment(fonts[SETTING_FONT_SIZE])
+        Gfx.setFontVerticalAlignment(fonts[SETTING_FONT_SIZE], Gfx.CENTER_ALIGN)
+        local tempX = 0
+        Gfx.drawImage(button_a_icon, tempX, 0)
         tempX = tempX + 40
-        tempX = tempX + Gfx.print(fonts[SETTING_FONT_SIZE], tempX, SETTING_EL_HEIGHT / 2, "Reinstall & boot")
+        tempX = tempX + Gfx.print(fonts[SETTING_FONT_SIZE], tempX, SETTING_EL_HEIGHT / 2, "Boot game")
         tempX = tempX + 16
-    end
 
-    Gfx.setFontVerticalAlignment(fonts[SETTING_FONT_SIZE], oldAlignment)
-    Gfx.popScissorBox()
-    Gfx.popMatrix()
-    drawBottomBarEnd()
+        Gfx.drawImage(button_b_icon, tempX, 0)
+        tempX = tempX + 40
+        tempX = tempX + Gfx.print(fonts[SETTING_FONT_SIZE], tempX, SETTING_EL_HEIGHT / 2, "Configure game")
+        tempX = tempX + 16
+
+        if GamesView.getGamesType() == GamesView.gameType.WII_CHANNEL or GamesView.getGamesType() == GamesView.gameType.WII_VC then
+            Gfx.drawImage(button_y_icon, tempX, 0)
+            tempX = tempX + 40
+            tempX = tempX + Gfx.print(fonts[SETTING_FONT_SIZE], tempX, SETTING_EL_HEIGHT / 2, "Reinstall & boot")
+            tempX = tempX + 16
+        end
+
+        Gfx.setFontVerticalAlignment(fonts[SETTING_FONT_SIZE], oldAlignment)
+        Gfx.popScissorBox()
+        Gfx.popMatrix()
+        drawBottomBarEnd()
+    end
 
     if showingGameCheats then
         drawGameCheats(onFocus)

@@ -186,6 +186,7 @@ void GuiGamesView::initLUA() {
         {"getGameConfigValue", lua_getGameConfigValue},
         {"drawGameCoverEx", lua_drawGameCoverEx},
         {"releaseGameCover", lua_releaseGameCover},
+        {"drawGameCoverCorners", lua_drawGameCoverCorners},
         {"readGameCheats", lua_readGameCheats},
         {"getCheatNameHash", lua_getCheatNameHash},
         {"openGC2WiimoteGameConfig", lua_openGC2WiimoteGameConfig},
@@ -607,6 +608,40 @@ int GuiGamesView::lua_drawGameCoverEx(lua_State* L) {
             gc.image->setSize(*coverWidth, *coverHeight);
             Gfx::popMatrix();
         }
+    } catch (std::out_of_range& e) {
+
+    }
+
+    return 0;
+}
+
+//drawGameCoverCorners(idx, x1, y1, x2, y2, x3, y3, x4, y4): dibuja la caratula
+//deformada a 4 esquinas (arriba-izq, arriba-der, abajo-der, abajo-izq)
+int GuiGamesView::lua_drawGameCoverCorners(lua_State* L) {
+    int argc = lua_gettop(L);
+    if (argc != 9) {
+        return luaL_error(L, "wrong number of arguments");
+    }
+
+    u32 idx = luaL_checkinteger(L, 1);
+    f32 corners[8];
+    for (int i = 0; i < 8; i++)
+        corners[i] = luaL_checknumber(L, i + 2);
+
+    lua_getfield(L, LUA_REGISTRYINDEX, "gamesList");
+    std::vector<GameContainer>* gamesList = (std::vector<GameContainer>*)lua_touserdata(L, -1);
+    lua_pop(L, 1);
+
+    try {
+        GameContainer& gc = gamesList->at(idx);
+        if (gc.image == NULL) {
+            if (gc.coverPath.size() > 0)
+                gc.image = new GuiImage(gc.coverPath.c_str());
+            else
+                gc.image = dummyCover;
+        }
+        if (gc.image != NULL)
+            gc.image->drawFromCorners(corners);
     } catch (std::out_of_range& e) {
 
     }

@@ -215,6 +215,7 @@ class GuiGamesView : public GuiLuaElement {
         void openGameConfig(u32 idx);
         static int lua_drawGameCoverEx(lua_State* L);
         static int lua_releaseGameCover(lua_State* L);
+        static int lua_drawGameCoverCorners(lua_State* L);
         void openGameGC2WiimoteConfig(u32 idx);
         void loadDefaultGC2WiimoteConfig();
 

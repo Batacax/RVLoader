@@ -79,6 +79,13 @@ namespace GenPad {
                     tempHeld |= PAD_BUTTON_A;
                 if (tempHeldWii & WPAD_BUTTON_1)
                     tempHeld |= PAD_BUTTON_B;
+                //Botones extra del Wiimote: 2 -> X, + -> R, - -> L (como en USB Loader GX)
+                if (tempHeldWii & WPAD_BUTTON_2)
+                    tempHeld |= PAD_BUTTON_X;
+                if (tempHeldWii & WPAD_BUTTON_PLUS)
+                    tempHeld |= PAD_TRIGGER_R;
+                if (tempHeldWii & WPAD_BUTTON_MINUS)
+                    tempHeld |= PAD_TRIGGER_L;
             }
 
             if (wiimoteExp.type != EXP_NUNCHUK || (wiimoteExp.type == EXP_NUNCHUK && !(tempHeldWii & WPAD_NUNCHUK_BUTTON_C))) {

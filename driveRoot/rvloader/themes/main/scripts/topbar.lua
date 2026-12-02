@@ -2,6 +2,10 @@ require 'scripts/i18n'
 require 'scripts/enum'
 require 'scripts/topbarcmd'
 
+if not pcall(require, 'scripts/themeStyle') then
+    STYLE = nil
+end
+
 function myAtan2(y, x) --This always returns an angle in [0; 2pi)
     local angle = math.atan(y, x) + 2 * math.pi
     return angle % (2 * math.pi)
@@ -40,9 +44,12 @@ function init()
 end
 
 function draw(onFocus)
-    Gfx.print(fonts[16], 16, 16, topBarMessage)
+    local hideText = STYLE and STYLE.hideTopBarText
+    if not hideText then
+        Gfx.print(fonts[16], 16, 16, topBarMessage)
+    end
 
-    if Time.available() then
+    if Time.available() and not hideText then
         local timeStr = os.date("!%I:%M%p")
         Gfx.print(fonts[16], (getDimensions()[1] - Gfx.getTextWidth(fonts[16], timeStr)) // 2, 16, timeStr)
     end

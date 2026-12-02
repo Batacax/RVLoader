@@ -14,6 +14,10 @@ STYLE.layout = STYLE.layout or "grid"
 
 local WHITE = Gfx.RGBA8(0xFF, 0xFF, 0xFF, 0xFF)
 
+if STYLE.gx then
+    require 'scripts/gxlayouts'
+end
+
 local function color(c, default)
     if c then
         return Gfx.RGBA8(c[1], c[2], c[3], c[4] or 0xFF)
@@ -455,12 +459,20 @@ end
 
 function layoutInit()
     loadThemeAssets()
+    if STYLE.gx then
+        gxInit()
+        return
+    end
     if STYLE.layout == "cfg" then
         cfgSetup()
     end
 end
 
 function drawGamesLayout(onFocus)
+    if STYLE.gx then
+        gxDraw(onFocus)
+        return
+    end
     if STYLE.layout == "list" then
         drawListLayout(onFocus)
     elseif STYLE.layout == "flow" then
@@ -477,6 +489,10 @@ end
 
 function handleGamesLayout(down)
     if gamesCount == 0 then
+        return
+    end
+    if STYLE.gx then
+        gxHandle(down)
         return
     end
     if STYLE.layout == "list" then

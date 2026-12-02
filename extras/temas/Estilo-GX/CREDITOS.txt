@@ -1,9 +1,23 @@
 Tema Estilo-GX para RVLoader (versión en español por Batacax)
 
-Las imágenes de assets/gx/ y los sonidos de assets/gx/sounds/ son de
-USB Loader GX (https://sourceforge.net/projects/usbloadergx/), distribuido
-bajo la licencia GNU GPL. Los sonidos se convirtieron de OGG a MP3 porque
-RVLoader solo reproduce MP3. Todo el crédito de esos archivos es de sus autores.
+La pantalla y sus vistas (Banner Grid, cuadrícula, carrusel y lista) están
+adaptadas del código de USB Loader GX: GameBrowseMenu.cpp, gui_gamelist.cpp,
+gui_gamegrid.cpp, gui_gamecarousel.cpp y GuiBannerGrid.cpp, con las posiciones
+y colores de su tema Default.them.
+
+Las imágenes y fuentes de assets/gx/ y los sonidos de assets/gx/sounds/ son de
+USB Loader GX (https://sourceforge.net/projects/usbloadergx/), distribuido bajo
+la licencia GNU GPL. Los sonidos se convirtieron de OGG a MP3 porque RVLoader
+solo reproduce MP3. Todo el crédito de esos archivos es de sus autores.
+
+Diferencia con el original: RVLoader no puede leer los banners animados de los
+juegos, así que en el Banner Grid cada cuadro muestra la carátula del juego.
+
+Controles:
+  Botón 2 (X)      cambiar de vista (se recuerda la última que elegiste)
+  + / - (R / L)    página siguiente / anterior
+  A                iniciar juego
+  1 (B)            configurar juego
 
 Para quitar la música de fondo, borra la línea "music = ..." en
 scripts/themeStyle.lua.
