@@ -266,19 +266,6 @@ static void fillGameConfigDefaults(Config& gameConfig, TitleType titlesType) {
             if (!gameConfig.getValue("GCPMap_START", &tempVal))
                 gameConfig.setValue("GCPMap_START", PAD_BUTTON_START);
 
-            memset(gcpMap, 0, sizeof(int) * GCP_MAP_N_BUTTONS);
-            gameConfig.getValue("GCPMap_A", &gcpMap[GCP_MAP_BUTTON_A_ID]);
-            gameConfig.getValue("GCPMap_B", &gcpMap[GCP_MAP_BUTTON_B_ID]);
-            gameConfig.getValue("GCPMap_X", &gcpMap[GCP_MAP_BUTTON_X_ID]);
-            gameConfig.getValue("GCPMap_Y", &gcpMap[GCP_MAP_BUTTON_Y_ID]);
-            gameConfig.getValue("GCPMap_UP", &gcpMap[GCP_MAP_BUTTON_DU_ID]);
-            gameConfig.getValue("GCPMap_DOWN", &gcpMap[GCP_MAP_BUTTON_DD_ID]);
-            gameConfig.getValue("GCPMap_RIGHT", &gcpMap[GCP_MAP_BUTTON_DR_ID]);
-            gameConfig.getValue("GCPMap_LEFT", &gcpMap[GCP_MAP_BUTTON_DL_ID]);
-            gameConfig.getValue("GCPMap_Z", &gcpMap[GCP_MAP_BUTTON_Z_ID]);
-            gameConfig.getValue("GCPMap_R", &gcpMap[GCP_MAP_BUTTON_RD_ID]);
-            gameConfig.getValue("GCPMap_L", &gcpMap[GCP_MAP_BUTTON_LD_ID]);
-            gameConfig.getValue("GCPMap_START", &gcpMap[GCP_MAP_BUTTON_ST_ID]);
         break;
 
         case WII_GAME:
@@ -377,6 +364,23 @@ void GuiGamesView::openGameConfig(u32 idx) {
     }
 
     fillGameConfigDefaults(gameConfig, titlesType);
+
+    //Cargar el mapeo de GC+2.0 del juego
+    if (titlesType == GC_GAME) {
+        memset(gcpMap, 0, sizeof(int) * GCP_MAP_N_BUTTONS);
+        gameConfig.getValue("GCPMap_A", &gcpMap[GCP_MAP_BUTTON_A_ID]);
+        gameConfig.getValue("GCPMap_B", &gcpMap[GCP_MAP_BUTTON_B_ID]);
+        gameConfig.getValue("GCPMap_X", &gcpMap[GCP_MAP_BUTTON_X_ID]);
+        gameConfig.getValue("GCPMap_Y", &gcpMap[GCP_MAP_BUTTON_Y_ID]);
+        gameConfig.getValue("GCPMap_UP", &gcpMap[GCP_MAP_BUTTON_DU_ID]);
+        gameConfig.getValue("GCPMap_DOWN", &gcpMap[GCP_MAP_BUTTON_DD_ID]);
+        gameConfig.getValue("GCPMap_RIGHT", &gcpMap[GCP_MAP_BUTTON_DR_ID]);
+        gameConfig.getValue("GCPMap_LEFT", &gcpMap[GCP_MAP_BUTTON_DL_ID]);
+        gameConfig.getValue("GCPMap_Z", &gcpMap[GCP_MAP_BUTTON_Z_ID]);
+        gameConfig.getValue("GCPMap_R", &gcpMap[GCP_MAP_BUTTON_RD_ID]);
+        gameConfig.getValue("GCPMap_L", &gcpMap[GCP_MAP_BUTTON_LD_ID]);
+        gameConfig.getValue("GCPMap_START", &gcpMap[GCP_MAP_BUTTON_ST_ID]);
+    }
 }
 
 
